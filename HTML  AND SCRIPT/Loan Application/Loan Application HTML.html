@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Individual/Joint Loan Application - SANASA Development Bank PLC</title>
+  <style>
+        @page {
+      size: A4;
+      margin: 10mm 10mm 10mm 10mm;
+
+      @bottom-right {
+        content: "Page " counter(page);
+        font-size: 10pt;
+        font-family: "Times New Roman", serif;
+      }
+
+      @bottom-left {
+        content: element(referenceFooter);
+        font-size: 10pt;
+        font-family: "Times New Roman", serif;
+      }
+    }
+
+    #reference-footer {
+      position: running(referenceFooter);
+      font-size: 10pt;
+    }
+    body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 10pt; line-height: 1.2; color: #000; }
+    .doc-title { text-align: center; font-weight: bold; font-size: 12pt; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    td { vertical-align: top; padding: 4px 0; }
+    .col-label { width: 35%; }
+    .col-colon { width: 3%; }
+    .col-value { width: 62%; }
+    .body-text { text-align: justify; margin: 12px 0; }
+    .sig-section { margin-top: 16px; }
+    .sig-section p { margin: 3px 0; }
+  </style>
+</head>
+<body>
+  <div id="reference-footer">{{referenceNumber}}</div>
+
+  <div class="doc-title">Individual / Joint Loan Application</div>
+
+  <table>
+    <tr>
+      <td class="col-label">Full Name Applicant/s</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">
+        (1) {{fullName1}}
+        <!-- #coApplicant -->
+        <br>({{coApplicantIndex}}) {{fullNameX}}
+        <!-- /coApplicant -->
+      </td>
+    </tr>
+    <tr>
+      <td class="col-label">Address/es</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">
+        (1) {{address1}}
+        <!-- #coApplicantAddress -->
+        <br>({{coApplicantAddressIndex}}) {{addressX}}
+        <!-- /coApplicantAddress -->
+      </td>
+    </tr>
+    <tr>
+      <td class="col-label">National Identity Card No/s</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">
+        (1) {{NIC1}}
+        <!-- #coApplicantNIC -->
+        <br>({{coApplicantNICIndex}}) {{NICX}}
+        <!-- /coApplicantNIC -->
+      </td>
+    </tr>
+    <tr>
+      <td class="col-label">Age</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">
+        (1) {{age1}} years
+        <!-- #coApplicantAge -->
+        <br>({{coApplicantAgeIndex}}) {{ageX}} years
+        <!-- /coApplicantAge -->
+      </td>
+    </tr>
+    <tr>
+      <td class="col-label">Occupation</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">
+        (1) {{occupation1}}
+        <!-- #coApplicantOccupation -->
+        <br>({{coApplicantOccupationIndex}}) {{occupationX}}
+        <!-- /coApplicantOccupation -->
+      </td>
+    </tr>
+    <tr>
+      <td class="col-label">Income</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">
+        Rs. {{income1}}
+      </td>
+    </tr>
+
+    <tr>
+      <td class="col-label">Purpose</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">{{purpose}}</td>
+    </tr>
+    <tr>
+      <td class="col-label">Amount of Advance</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">Rs. {{AmountOfAdvance}} &nbsp; (Rupees {{amountInWords}} Only)</td>
+    </tr>
+    <tr>
+      <td class="col-label">Normal Rate of Interest (Per Annum)</td>
+      <td class="col-colon">:</td>
+      <td class="col-value" align="justify">{{interestRate}}% per annum ({{typeOfInterest}})  </br> </td>
+    </tr>
+  </table>
+
+  <table>
+    <tr>
+      <td class="col-label">Mode of Repayment</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">Monthly installment of Rs. {{proposedLoanInstallment}}</td>
+    </tr>
+    <tr>
+      <td class="col-label">Repayment Period</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">{{noOfInstallments}} months</td>
+    </tr>
+    <tr>
+      <td class="col-label">Security Offered</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">
+  
+ {{guarantordetails}}
+</td>
+    </tr>
+  </table>
+
+  <div class="body-text">
+    I/We declare that the above mentioned information is true and correct. I/We agree to repay the loan as agreed. In the event of my/our inability to settle the loan as agreed, I/We agree to pay the penal rate of interest or penal rate of Interest that would be determined by the board of directors of the bank from time to time &amp; also agree to pay all discounts interest, commission, legal charges, postage and other charges according to the usual course of the business of the Bank.
+  </div>
+
+
+<table style="width:100%; margin-top:20px; border-collapse:collapse; font-family:'Times New Roman', serif; font-size:10pt;">
+    <tr>
+        <!-- Witness -->
+        <td style="width:45%; vertical-align:top;">
+            <table style="width:100%;">
+                <tr>
+                    <td style="width:20%;"><strong>Witness:</strong></td>
+                    <td>1. .....................................</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td style="padding-top:50px;">2. .....................................</td>
+                </tr>
+            </table>
+        </td>
+
+        <!-- Signature -->
+        <td style="width:55%; vertical-align:top;">
+            <table style="width:100%;">
+                <tr>
+                    <td style="text-align:center;">
+                        <strong>Signature of Applicant /s</strong>
+                    </td>
+                    <td style="text-align:right; white-space:nowrap;">
+                        1. .....................................</
+                    </td>
+                </tr>
+                {{signatue}}
+            </table>
+        </td>
+    </tr>
+</table>
+<br>
+ <p>Date : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+
+</body>
+</html>

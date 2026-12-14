@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Limit Paper</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 7mm 6mm 10mm 5mm;
+
+      @bottom-right {
+        content: "Page " counter(page);
+        font-size: 7pt;
+        font-family: "Times New Roman", serif;
+      }
+
+      @bottom-left {
+        content: element(referenceFooter);
+        font-size: 7pt;
+        font-family: "Times New Roman", serif;
+      }
+    }
+
+    #reference-footer {
+      position: running(referenceFooter);
+      font-size: 7pt;
+    }
+
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 7pt;
+      margin: 20px 20px;
+      line-height: 1.2;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .bold {
+      font-weight: bold;
+    }
+
+    .section {
+      margin-top: 20px;
+    }
+
+    .section-title {
+      font-weight: bold;
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 7pt;
+    }
+
+    table,
+    th,
+    td {
+      border: 1px solid black;
+    }
+
+    th,
+    td {
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #d9d9d9;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .header-block {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .header-block p {
+      margin: 2px 0;
+    }
+
+    .no-border td,
+    .no-border th {
+      border: none;
+    }
+
+    .sub-section-title {
+      font-weight: bold;
+      margin-top: 14px;
+      margin-bottom: 4px;
+    }
+
+    table.crib td:not(:first-child) {
+      text-align: right;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reference-footer">{{referenceNumber}}</div>
+
+  <!-- Header -->
+  <div class="header-block">
+    <p class="bold">SANASA DEVELOPMENT BANK PLC - {{branch}} Branch</p>
+    <p class="bold">{{loanCategory}}</p>
+    <p class="bold">Limit Paper for Loan of Rs {{loanAmount}}</p>
+    <p class="bold">{{applicantFullNames}}</p>
+  </div>
+
+  <!-- Top Info Table -->
+  <table>
+    <tr>
+      <td class="bold" style="width: 34.4%;">Branch</td>
+      <td colspan="3">{{branch}} Branch</td>
+    </tr>
+    <tr>
+      <td class="bold">Zone/Region</td>
+      <td colspan="3">{{region}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Loan Registration No.</td>
+      <td>{{loanRegistrationNo}}</td>
+      <td class="bold">Prepared By</td>
+      <td>{{preparedBy}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Date of Application Registered</td>
+      <td>{{applicationDate}}</td>
+      <td class="bold">Delegate User</td>
+      <td>{{delegateUser}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Loan Application No.</td>
+      <td>{{loanApplicationNo}}</td>
+      <td class="bold">Confirmed By</td>
+      <td>{{confirmedBy}}</td>
+    </tr>
+    <tr>
+      <th>Blacklist Status</th>
+      <th>Related Party Status</th>
+      <th colspan="2">Sanction list</th>
+    </tr>
+    <tr>
+      <td style="text-align: center;">{{blacklistStatus}}</td>
+      <td style="text-align: center;">{{relatedPartyStatus}}</td>
+      <td colspan="2" style="text-align: center;">{{sanctionList}}</td>
+    </tr>
+  </table>
+
+  <!--#row_exeSumSection-->
+  <p class="bold section">{{secNo_eccText}}Executive Summary</p>
+  <table>
+    <tr>
+      <td> {{eccRichText}} </td>
+    </tr>
+  </table>
+  <!--/row_exeSumSection-->
+
+  <!--#row_reportOnApplication-->
+  <p class="section-title">{{secNo_report}} Report on Applicant/s</p>
+  <table>
+    <tr>
+      <td>{{applicantReport}}</td>
+    </tr>
+  </table>
+  <!--/row_reportOnApplication-->
+
+  <!-- Section 6 -->
+  <p class="section-title">{{secNo_purpose}} Purpose of proposed facility</p>
+  <table>
+    <tr>
+      <td>{{purposeOfFacility}}</td>
+    </tr>
+  </table>
+
+  <!-- Section 1 -->
+  <p class="section-title">{{secNo_borrower}} Borrower/s Information</p>
+  <!-- #applicants -->
+  <table style="table-layout: fixed; width: 100%;">
+    <colgroup>
+      <col style="width: 25%">
+    </colgroup>
+    <tr>
+      <th></th>
+      <th>Applicant</th>
+      <!-- #coApplicantHeader -->
+      <th>Co Applicant {{coApplicantHeaderLabel}}</th>
+      <!-- /coApplicantHeader -->
+    </tr>
+    <tr>
+      <td class="bold">Full Name</td>
+      <td>{{applicantFullName}}</td>
+      <!-- #coApplicantFullName -->
+      <td>{{coApplicantFullName}}</td><!-- /coApplicantFullName -->
+    </tr>
+    <tr>
+      <td class="bold">Address</td>
+      <td>{{applicantAddress}}</td>
+      <!-- #coApplicantAddress -->
+      <td>{{coApplicantAddress}}</td><!-- /coApplicantAddress -->
+    </tr>
+    <tr>
+      <td class="bold">NIC No</td>
+      <td>{{applicantNIC}}</td>
+      <!-- #coApplicantNIC -->
+      <td>{{coApplicantNIC}}</td><!-- /coApplicantNIC -->
+    </tr>
+    <tr>
+      <td class="bold">Date of Birth</td>
+      <td>{{applicantDOB}}</td>
+      <!-- #coApplicantDOB -->
+      <td>{{coApplicantDOB}}</td><!-- /coApplicantDOB -->
+    </tr>
+    <tr>
+      <td class="bold">Age</td>
+      <td>{{applicantAge}}</td>
+      <!-- #coApplicantAge -->
+      <td>{{coApplicantAge}}</td><!-- /coApplicantAge -->
+    </tr>
+    <tr>
+      <td class="bold">Marital Status</td>
+      <td>{{applicantMaritalStatus}}</td>
+      <!-- #coApplicantMaritalStatus -->
+      <td>{{coApplicantMaritalStatus}}</td><!-- /coApplicantMaritalStatus -->
+    </tr>
+    <tr>
+      <td class="bold">No Of Dependents</td>
+      <td>{{applicantDependents}}</td>
+      <!-- #coApplicantDependents -->
+      <td>{{coApplicantDependents}}</td><!-- /coApplicantDependents -->
+    </tr>
+    <tr>
+      <td class="bold">Relationship with Applicant</td>
+      <td>{{applicantrelationshipwithapplicant}}</td>
+      <!-- #corelationshipwithapplicant -->
+      <td>{{corelationshipwithapplicant}}</td><!-- /corelationshipwithapplicant -->
+    </tr>
+    <tr>
+      <td class="bold">Years of Relationship with SDB</td>
+      <td>{{applicantSDBRelationship}}</td>
+      <!-- #coApplicantSDBRelationship -->
+      <td>{{coApplicantSDBRelationship}}</td><!-- /coApplicantSDBRelationship -->
+    </tr>
+    <tr>
+      <td class="bold">Primary Occupation Type</td>
+      <td>{{applicantPrimaryOccupation}}</td>
+      <!-- #coApplicantPrimaryOccupation -->
+      <td>{{coApplicantPrimaryOccupation}}</td><!-- /coApplicantPrimaryOccupation -->
+    </tr>
+    <tr>
+      <td class="bold">Primary Occupation sub Type</td>
+      <td>{{applicantPrimaryOccupationSub}}</td>
+      <!-- #coApplicantPrimaryOccupationSub -->
+      <td>{{coApplicantPrimaryOccupationSub}}</td><!-- /coApplicantPrimaryOccupationSub -->
+    </tr>
+    <!--#row_SecondaryOccupation-->
+    <tr>
+      <td class="bold">Secondary Occupation type</td>
+      <td>{{applicantSecondaryOccupation}}</td>
+      <!-- #coApplicantSecondaryOccupation -->
+      <td>{{coApplicantSecondaryOccupation}}</td><!-- /coApplicantSecondaryOccupation -->
+    </tr>
+    <!--/row_SecondaryOccupation-->
+    <!--#row_SecondaryOccupationSub-->
+    <tr>
+      <td class="bold">Secondary Occupation Sub type</td>
+      <td>{{applicantSecondaryOccupationSub}}</td>
+      <!-- #coApplicantSecondaryOccupationSub -->
+      <td>{{coApplicantSecondaryOccupationSub}}</td><!-- /coApplicantSecondaryOccupationSub -->
+    </tr>
+    <!--/row_SecondaryOccupationSub-->
+    <!--#row_Spouse-->
+    <tr>
+      <td class="bold">Spouse Name</td>
+      <td>{{applicantSpouseName}}</td>
+      <!-- #coApplicantSpouseName -->
+      <td>{{coApplicantSpouseName}}</td><!-- /coApplicantSpouseName -->
+    </tr>
+    <tr>
+      <td class="bold">Spouse NIC</td>
+      <td>{{applicantSpouseNIC}}</td>
+      <!-- #coApplicantSpouseNIC -->
+      <td>{{coApplicantSpouseNIC}}</td><!-- /coApplicantSpouseNIC -->
+    </tr>
+    <tr>
+      <td class="bold">Spouse Occupation</td>
+      <td>{{applicantSpouseOccupation}}</td>
+      <!-- #coApplicantSpouseOccupation -->
+      <td>{{coApplicantSpouseOccupation}}</td><!-- /coApplicantSpouseOccupation -->
+    </tr>
+    <!--/row_Spouse-->
+  </table>
+  <!-- /applicants -->
+
+  <!-- Section 2 -->
+  <p class="section-title">{{secNo_employment}} Employment details</p>
+  <!-- #employment -->
+  <table style="table-layout: fixed; width: 100%;">
+    <colgroup>
+      <col style="width: 25%">
+    </colgroup>
+    <tr>
+      <th></th>
+      <th>Applicant</th>
+      <!-- #coApplicantEmpHeader -->
+      <th>Co Applicant {{coApplicantEmpHeaderLabel}}</th>
+      <!-- /coApplicantEmpHeader -->
+    </tr>
+    <tr>
+      <td class="bold">Name of the Employer</td>
+      <td>{{applicantEmployer}}</td>
+      <!-- #coApplicantEmployer -->
+      <td>{{coApplicantEmployer}}</td><!-- /coApplicantEmployer -->
+    </tr>
+    <tr>
+      <td class="bold">Address of the Employer</td>
+      <td>{{applicantEmployerAddress}}</td>
+      <!-- #coApplicantEmployerAddress -->
+      <td>{{coApplicantEmployerAddress}}</td><!-- /coApplicantEmployerAddress -->
+    </tr>
+    <tr>
+      <td class="bold">Designation</td>
+      <td>{{applicantDesignation}}</td>
+      <!-- #coApplicantDesignation -->
+      <td>{{coApplicantDesignation}}</td><!-- /coApplicantDesignation -->
+    </tr>
+    <tr>
+      <td class="bold">Status of the Current Employment</td>
+      <td>{{applicantEmploymentStatus}}</td>
+      <!-- #coApplicantEmploymentStatus -->
+      <td>{{coApplicantEmploymentStatus}}</td><!-- /coApplicantEmploymentStatus -->
+    </tr>
+    <tr>
+      <td class="bold">Permanent Date</td>
+      <td>{{applicantPermanentDate}}</td>
+      <!-- #coApplicantPermanentDate -->
+      <td>{{coApplicantPermanentDate}}</td><!-- /coApplicantPermanentDate -->
+    </tr>
+    <tr>
+      <td class="bold">Permanent service period in present Employment</td>
+      <td>{{applicantServicePeriod}}</td>
+      <!-- #coApplicantServicePeriod -->
+      <td>{{coApplicantServicePeriod}}</td><!-- /coApplicantServicePeriod -->
+    </tr>
+    <tr>
+      <td class="bold">Retirement Date</td>
+      <td>{{applicantRetirementDate}}</td>
+      <!-- #coApplicantRetirementDate -->
+      <td>{{coApplicantRetirementDate}}</td><!-- /coApplicantRetirementDate -->
+    </tr>
+    <tr>
+      <td class="bold">Retirement Age</td>
+      <td>{{applicantRetirementAge}}</td>
+      <!-- #coApplicantRetirementAge -->
+      <td>{{coApplicantRetirementAge}}</td><!-- /coApplicantRetirementAge -->
+    </tr>
+    <tr>
+      <td class="bold">Residual Period</td>
+      <td>{{applicantResidualPeriod}}</td>
+      <!-- #coApplicantResidualPeriod -->
+      <td>{{coApplicantResidualPeriod}}</td><!-- /coApplicantResidualPeriod -->
+    </tr>
+
+    <!--#row_coApplicantBussines-->
+    <tr>
+      <td class="bold">Name of the Business</td>
+      <td>{{applicantBusinessName}}</td>
+      <!-- #coApplicantBusinessName -->
+      <td>{{coApplicantBusinessName}}</td><!-- /coApplicantBusinessName -->
+    </tr>
+
+    <tr>
+      <td class="bold">Business Registration number</td>
+      <td>{{applicantBusinessRegNo}}</td>
+      <!-- #coApplicantBusinessRegNo -->
+      <td>{{coApplicantBusinessRegNo}}</td><!-- /coApplicantBusinessRegNo -->
+    </tr>
+    <tr>
+      <td class="bold">Years In Current Business</td>
+      <td>{{applicantYearsInBusiness}}</td>
+      <!-- #coApplicantYearsInBusiness -->
+      <td>{{coApplicantYearsInBusiness}}</td><!-- /coApplicantYearsInBusiness -->
+    </tr>
+    <tr>
+      <td class="bold">Income Details: Gross Income</td>
+      <td>{{applicantGrossIncome}}</td>
+      <!-- #coApplicantGrossIncome -->
+      <td>{{coApplicantGrossIncome}}</td><!-- /coApplicantGrossIncome -->
+    </tr>
+    <tr>
+      <td class="bold">Income Details: Profit After Tax</td>
+      <td>{{applicantNetIncome}}</td>
+      <!-- #coApplicantNetIncome -->
+      <td>{{coApplicantNetIncome}}</td><!-- /coApplicantNetIncome -->
+    </tr>
+    <!--/row_coApplicantBussines-->
+
+    <!--#row_netOtherIncome-->
+    <tr>
+      <td class="bold">Income Details: Net Other Income</td>
+      <td>{{applicantNetOtherIncome}}</td>
+      <!-- #coApplicantNetOtherIncome -->
+      <td>{{coApplicantNetOtherIncome}}</td><!-- /coApplicantNetOtherIncome -->
+    </tr>
+    <!--/row_netOtherIncome-->
+  </table>
+  <!-- /employment -->
+
+  <!-- Section 3 -->
+  <p class="section-title">{{secNo_relationship}} Existing Relationship with SDB (Applicant/Co-Applicant/Guarantor)</p>
+
+  <p class="sub-section-title">{{subNo_td}} Existing TD Details</p>
+  <table>
+    <tr>
+      <th>Customer Type</th>
+      <th>Branch</th>
+      <th>Product Name</th>
+      <th>Account Number</th>
+      <th>Current Balance (Rs.)</th>
+      <th>Maturity Date</th>
+      <th>Interest Rate</th>
+    </tr>
+    <!-- #tdDetails -->
+    <tr>
+      <td>{{tdCustomerType}}</td>
+      <td>{{tdBranch}}</td>
+      <td>{{tdProductName}}</td>
+      <td style="text-align: center;">{{tdAccountNumber}}</td>
+      <td style="text-align: right;">{{tdCurrentBalance}}</td>
+      <td style="text-align: center;">{{tdMaturityDate}}</td>
+      <td style="text-align: right;">{{tdInterestRate}}%</td>
+    </tr>
+    <!-- /tdDetails -->
+  </table>
+
+  <p class="sub-section-title">{{subNo_savings}} Existing Savings Account Details</p>
+  <table>
+    <tr>
+      <th>Customer Type</th>
+      <th>Branch</th>
+      <th>Product Name</th>
+      <th>Account No</th>
+      <th>Available Balance (Rs.)</th>
+    </tr>
+    <!-- #savingsDetails -->
+    <tr>
+      <td>{{savingsCustomerType}}</td>
+      <td>{{savingsBranch}}</td>
+      <td>{{savingsProductName}}</td>
+      <td style="text-align: center;"> {{savingsAccountNo}}</td>
+      <td style="text-align: right;">{{savingsAvailableBalance}}</td>
+    </tr>
+    <!-- /savingsDetails -->
+  </table>
+
+  <p class="sub-section-title">{{subNo_prevLoans}} Previous Credit Facilities & Repayment Performance (Excluding cash
+    back & Pawning)</p>
+  <table>
+    <tr>
+      <th>Customer Type</th>
+      <th>Loan No</th>
+      <th>Branch</th>
+      <th>Loan Type</th>
+      <th>Amount</th>
+      <th>Granted Date</th>
+      <th>Maturity Date</th>
+      <th>NPL History Flag</th>
+    </tr>
+    <!-- #previousLoans -->
+    <tr>
+      <td>{{prevCustomerType}}</td>
+      <td>{{prevLoanNo}}</td>
+      <td>{{prevBranch}}</td>
+      <td>{{prevLoanType}}</td>
+      <td style="text-align: right;">{{prevAmount}}</td>
+      <td style="text-align: center;">{{prevGrantedDate}}</td>
+      <td style="text-align: center;">{{prevSettledDate}}</td>
+      <td style="text-align: center;">{{prevNPLFlag}}</td>
+    </tr>
+    <!-- /previousLoans -->
+  </table>
+
+  <p class="sub-section-title">{{subNo_guarantorRecs}} Guarantors Existing Direct /Indirect Facilities with SDB</p>
+  <table>
+    <tr>
+      <th>Customer Type</th>
+      <th>Loan No.</th>
+      <th>Direct/Indirect</th>
+      <th>Branch</th>
+      <th>Loan Type</th>
+      <th>Amount</th>
+      <th>Balance O/S</th>
+      <th>Status</th>
+      <th>DPD</th>
+      <th>NPL Flag</th>
+    </tr>
+    <!-- #guarantorRecords -->
+    <tr>
+      <td>{{grtCustomerType}}</td>
+      <td>{{grtLoanNo}}</td>
+      <td>{{grtDirectIndirect}}</td>
+      <td>{{grtBranch}}</td>
+      <td>{{grtLoanType}}</td>
+      <td style="text-align: right;">{{grtAmount}}</td>
+      <td style="text-align: right;">{{grtBalanceOS}}</td>
+      <td>{{grtStatus}}</td>
+      <td>{{grtDPD}}</td>
+      <td>{{grtNPLFlag}}</td>
+    </tr>
+    <!-- /guarantorRecords -->
+  </table>
+
+  <!-- Section 4 -->
+  <p class="section-title">{{secNo_facility}} Facility Structure</p>
+  <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+    <colgroup>
+      <col style="width: 9%"> <!-- Customer Type -->
+      <col style="width: 12%"> <!-- Branch -->
+      <col style="width: 9%"> <!-- Product -->
+      <col style="width: 9%"> <!-- Loan No -->
+      <col style="width: 7%"> <!-- Maturity Date -->
+      <col style="width: 9%"> <!-- Loan Amount -->
+      <col style="width: 10%"> <!-- Outstanding Balance -->
+      <col style="width: 5%"> <!-- Int. Rate -->
+      <col style="width: 8%"> <!-- Loan Type -->
+      <col style="width: 6%"> <!-- Period -->
+      <col style="width: 6%"> <!-- DPD -->
+      <col style="width: 6%"> <!-- NPL Flag -->
+    </colgroup>
+    <tr>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Customer Type</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Branch</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Product</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Loan No</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Maturity Date</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Loan Amount (Rs.)</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Outstanding Balance (Rs.)</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Int. Rate (%)</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Loan Type</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Period (Month)</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        DPD</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        NPL Flag</th>
+    </tr>
+
+    <tr>
+      <td colspan="12" class="bold"
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">Existing
+        Facility (Loan/Lease) with SDB (Cumulative)</td>
+    </tr>
+
+    <!-- #existingFacilities -->
+    <tr>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{efCustomerType}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">{{efBranch}}
+      </td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">{{efProduct}}
+      </td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{efLoanNo}}</td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{efMaturityDate}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{efLoanAmount}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{efOutstandingBalance}}</td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{efIntRate}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        <Strong>{{efLoanType}}</Strong></td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{efPeriod}}</td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{efDPD}}</td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{efNPLFlag}}</td>
+    </tr>
+    <!-- /existingFacilities -->
+
+    <tr>
+      <td colspan="5" class="bold"
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">Total</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{efTotalLoanAmount}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{efTotalOutstanding}}</td>
+      <td style="padding: 2px 3px;"></td>
+      <td class="bold"
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        Installment</td>
+      <td colspan="3" style="padding: 2px 3px;"></td>
+    </tr>
+    <tr>
+      <td colspan="5" class="bold"
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">Proposed Loan
+        Facility</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{proposedLoanAmount}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{proposedOutstanding}}</td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{proposedIntRate}}</td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{proposedInstallment}}</td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{proposedPeriod}}</td>
+      <td colspan="2" style="padding: 2px 3px;"></td>
+    </tr>
+
+    <tr>
+      <td colspan="5" class="bold"
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">Total
+        Assessment Amount (Cumulative)</td>
+      <td class="bold"
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{totalAssessmentAmount}}</td>
+      <td class="bold"
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{totalAssessmentOutstanding}}</td>
+      <td colspan="5" style="padding: 2px 3px;"></td>
+    </tr>
+
+    <tr>
+      <td colspan="12" class="bold"
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">Existing
+        Facility with SDB (Non Cumulative)</td>
+    </tr>
+
+    <tr>
+      <td colspan="5" class="bold"
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">Total Amount
+        (Non Cumulative)</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{nonCumulativeAmount}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{nonCumulativeOutstanding}}</td>
+      <td colspan="5" style="padding: 2px 3px;"></td>
+    </tr>
+
+    <tr>
+      <td colspan="5" class="bold"
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">Total
+        Outstanding (Cumulative + Non Cumulative)</td>
+      <td class="bold"
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{totalOutstandingCumulative}}</td>
+      <td class="bold"
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{totalOutstandingAll}}</td>
+      <td colspan="5" style="padding: 2px 3px;"></td>
+    </tr>
+  </table>
+
+
+
+  <!-- Section 7 -->
+  <p class="section-title">{{secNo_crib}} CRIB Assessment</p>
+  <!-- #cribTable -->
+  <table class="crib" style="table-layout: fixed; width: 100%;">
+    <colgroup>
+      <col style="width: 25%">
+    </colgroup>
+    <tr>
+      <th>CRIB INFO</th>
+      <th>Applicant</th>
+      <!-- #cribCoApplicantHeader -->
+      <th>Co-Applicant {{cribCoApplicantHeaderLabel}}</th>
+      <!-- /cribCoApplicantHeader -->
+    </tr>
+    <tr>
+      <td class="bold">No of Direct Active Facilities</td>
+      <td style="text-align: right;">{{cribDirectFacilities}}</td>
+      <!-- #cribDirectFacilitiesCol -->
+      <td style="text-align: right;">{{cribCoDirectFacilities}}</td><!-- /cribDirectFacilitiesCol -->
+    </tr>
+    <tr>
+      <td class="bold">Balance Outstanding of all direct facilities</td>
+      <td style="text-align: right;">{{cribDirectBalance}}</td>
+      <!-- #cribDirectBalanceCol -->
+      <td style="text-align: right;">{{cribCoDirectBalance}}</td><!-- /cribDirectBalanceCol -->
+    </tr>
+    <tr>
+      <td class="bold">Total monthly Installment amount of Direct Facilities (Excluding SDB Facilities)</td>
+      <td style="text-align: right;">{{cribMonthlyInstallment}}</td>
+      <!-- #cribMonthlyInstallmentCol -->
+      <td style="text-align: right;">{{cribCoMonthlyInstallment}}</td><!-- /cribMonthlyInstallmentCol -->
+    </tr>
+    <tr>
+      <td class="bold">CRIB Records (Recent CRIB status)</td>
+      <td style="text-align: right;">{{cribRecentStatus}}</td>
+      <!-- #cribRecentStatusCol -->
+      <td style="text-align: right;">{{cribCoRecentStatus}}</td><!-- /cribRecentStatusCol -->
+    </tr>
+    <tr>
+      <td class="bold">No of Indirect obligations</td>
+      <td style="text-align: right;">{{cribIndirectObligations}}</td>
+      <!-- #cribIndirectObligationsCol -->
+      <td style="text-align: right;">{{cribCoIndirectObligations}}</td><!-- /cribIndirectObligationsCol -->
+    </tr>
+    <tr>
+      <td class="bold">Current Status of Indirect obligations</td>
+      <td style="text-align: right;">{{cribIndirectStatus}}</td>
+      <!-- #cribIndirectStatusCol -->
+      <td style="text-align: right;">{{cribCoIndirectStatus}}</td><!-- /cribIndirectStatusCol -->
+    </tr>
+    <tr>
+      <td class="bold">CRIB Score</td>
+      <td style="text-align: right;">{{cribScore}}</td>
+      <!-- #cribScoreCol -->
+      <td style="text-align: right;">{{cribCoScore}}</td><!-- /cribScoreCol -->
+    </tr>
+    <tr>
+      <td class="bold">Remarks</td>
+      <td style="text-align: right;">{{cribRemarks}}</td>
+      <!-- #cribRemarksCol -->
+      <td style="text-align: right;">{{cribCoRemarks}}</td><!-- /cribRemarksCol -->
+    </tr>
+  </table>
+  <!-- /cribTable -->
+
+  <!-- Section 8 -->
+  <p class="section-title">{{secNo_financial}} Financial Assessment</p>
+  <p>{{repaymentCapacityDescription}}</p>
+
+  <p class="sub-section-title">{{subNo_salary}} Salary Details and Eligibility</p>
+  <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+    <colgroup>
+      <col style="width: 7%"> <!-- Applicant Type -->
+      <col style="width: 7%"> <!-- Income Type -->
+      <col style="width: 8%"> <!-- Repayment Method -->
+      <col style="width: 8%"> <!-- Fixed Salary -->
+      <col style="width: 8%"> <!-- Average OT / Incentive -->
+      <col style="width: 5%"> <!-- % of OT -->
+      <col style="width: 9%"> <!-- Gross Income -->
+      <col style="width: 7%"> <!-- Repay Method -->
+      <col style="width: 8%"> <!-- Deduction limit -->
+      <col style="width: 9%"> <!-- Total Deduction -->
+      <col style="width: 8%"> <!-- Loan Repayment -->
+      <col style="width: 8%"> <!-- Income avail for installment -->
+      <col style="width: 8%"> <!-- Proposed Installment -->
+    </colgroup>
+    <tr>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Applicant Type</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Income Source</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Primary Or Seondary</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Fixed Salary (Rs.)</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Average OT / Incentive</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        % of OT</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Gross Income (Rs.)</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Repay Method</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Deduction limit (Rs.)</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Total Deduction (Rs.)</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Loan Repayment (Rs.)</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Income avail for installment</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Proposed Installment (Rs.)</th>
+    </tr>
+
+    <!-- #salaryDetails -->
+    <tr>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryApplicantType}}</td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryIncomeType}}</td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryPrimaryOrSecondary}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryFixedSalary}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryAvgOT}}</td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryOTPercent}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryGrossIncome}}</td>
+      <td
+        style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryRepayMethod}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryDeductionLimit}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryTotalDeduction}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryLoanRepayment}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryIncomeAvail}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryProposedInstallment}}</td>
+    </tr>
+    <!-- /salaryDetails -->
+
+    <!-- Total row: 3 + 1 + 2 + 1 + 2 + 1 + 1 + 1 + 1 = 13 columns -->
+    <tr>
+      <td colspan="3" class="bold" style="padding: 2px 3px;">Total</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryTotalFixed}}</td>
+      <td colspan="2" style="padding: 2px 3px;"></td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryTotalGross}}</td>
+      <td colspan="2" style="padding: 2px 3px;"></td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryTotalDeductionSum}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryTotalLoanRepayment}}</td>
+      <td
+        style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{salaryTotalIncomeAvail}}</td>
+      <td style="padding: 2px 3px;"></td>
+    </tr>
+  </table>
+
+  <p class="sub-section-title">{{subNo_dsti}} DSTI Calculation</p>
+  <table>
+    <!--#row_bussOrOtherInc-->
+    <tr>
+      <td class="bold">Bussiness / Other Income</td>
+      <td style="text-align: right;">{{dstiBussinessOrOtherIncome}}</td>
+    </tr>
+    <!--/row_bussOrOtherInc-->
+    <tr>
+      <td class="bold">Salary Income</td>
+      <td style="text-align: right;">{{dstiSalaryIncome}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Total Income</td>
+      <td style="text-align: right;">{{dstiTotalIncome}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Business Related Tax</td>
+      <td style="text-align: right;">{{dstiBusinessTax}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Personal Tax/APIT (Related for all Employments/Services)</td>
+      <td style="text-align: right;">{{dstiPersonalTax}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Insurance premium (Insurance premium paid monthly for medical or personal insurance)</td>
+      <td style="text-align: right;">{{dstiInsurancePremium}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Disposable income</td>
+      <td style="text-align: right;">{{dstiDisposableIncome}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Total monthly Debt payments (Including proposed Installment) (DSTI Amount)</td>
+      <td style="text-align: right;">{{dstiDebtPayments}}</td>
+    </tr>
+    <tr>
+      <td class="bold">DSTI%</td>
+      <td style="text-align: right;">{{dstiPercent}}</td>
+    </tr>
+  </table>
+
+  <!-- Section 9 -->
+  <p class="section-title">{{secNo_security}} Details of Security Offered</p>
+  <table>
+    <tr>
+      <th>Collateral Type</th>
+      <th>Collateral Sub-Type</th>
+      <th>Collateral ID</th>
+      <th>Sequence No</th>
+      <th>Collateral Description</th>
+    </tr>
+    <!-- #collateralDetails -->
+    <tr>
+      <td>{{collateralType}}</td>
+      <td>{{collateralSubType}}</td>
+      <td>{{collateralID}}</td>
+      <td>{{collateralSeqNo}}</td>
+      <td>{{collateralDescription}}</td>
+    </tr>
+    <!-- /collateralDetails -->
+  </table>
+
+
+  <!--#row_guarantorSection-->
+  <!-- Section 10.1 -->
+  <p class="section-title">{{guarantorSectionNo}} Details of Guarantors</p>
+  <!-- #guarantorTable -->
+  <table>
+    <tr>
+      <th></th>
+      <!-- #guarantorHeader -->
+      <th>Guarantor {{guarantorHeaderLabel}}</th>
+      <!-- /guarantorHeader -->
+    </tr>
+    <tr>
+      <td class="bold">Full Name</td>
+      <!-- #guarantorFullName -->
+      <td>{{guarantorFullName}}</td><!-- /guarantorFullName -->
+    </tr>
+    <tr>
+      <td class="bold">Age</td>
+      <!-- #guarantorAge -->
+      <td>{{guarantorAge}}</td><!-- /guarantorAge -->
+    </tr>
+    <tr>
+      <td class="bold">Address</td>
+      <!-- #guarantorAddress -->
+      <td>{{guarantorAddress}}</td><!-- /guarantorAddress -->
+    </tr>
+    <tr>
+      <td class="bold">NIC Number</td>
+      <!-- #guarantorNIC -->
+      <td>{{guarantorNIC}}</td><!-- /guarantorNIC -->
+    </tr>
+    <tr>
+      <td class="bold">Occupation</td>
+      <!-- #guarantorOccupation -->
+      <td>{{guarantorOccupation}}</td><!-- /guarantorOccupation -->
+    </tr>
+    <tr>
+      <td class="bold">Name of the Employer</td>
+      <!-- #guarantorEmployerName -->
+      <td>{{guarantorEmployerName}}</td><!-- /guarantorEmployerName -->
+    </tr>
+    <tr>
+      <td class="bold">Address of the Employer</td>
+      <!-- #guarantorEmployerAddress -->
+      <td>{{guarantorEmployerAddress}}</td><!-- /guarantorEmployerAddress -->
+    </tr>
+    <tr>
+      <td class="bold">Permanent date</td>
+      <!-- #guarantorPermanentDate -->
+      <td>{{guarantorPermanentDate}}</td><!-- /guarantorPermanentDate -->
+    </tr>
+    <tr>
+      <td class="bold">Retirement date</td>
+      <!-- #guarantorRetirementDate -->
+      <td>{{guarantorRetirementDate}}</td><!-- /guarantorRetirementDate -->
+    </tr>
+    <tr>
+      <td class="bold">Residual period</td>
+      <!-- #guarantorResidualPeriod -->
+      <td>{{guarantorResidualPeriod}}</td><!-- /guarantorResidualPeriod -->
+    </tr>
+    <tr>
+      <td class="bold">Income Details: Gross salary</td>
+      <!-- #guarantorGrossSalary -->
+      <td>{{guarantorGrossSalary}}</td><!-- /guarantorGrossSalary -->
+    </tr>
+    <tr>
+      <td class="bold">Income Details: Net salary</td>
+      <!-- #guarantorNetSalary -->
+      <td>{{guarantorNetSalary}}</td><!-- /guarantorNetSalary -->
+    </tr>
+    <tr>
+      <td class="bold">Occupation (Business)</td>
+      <!-- #guarantorBusinessOccupation -->
+      <td>{{guarantorBusinessOccupation}}</td><!-- /guarantorBusinessOccupation -->
+    </tr>
+    <!--#row_guarantorBussiness-->
+    <tr>
+      <td class="bold">Name of the Business</td>
+      <!-- #guarantorBusinessName -->
+      <td>{{guarantorBusinessName}}</td><!-- /guarantorBusinessName -->
+    </tr>
+
+    <tr>
+      <td class="bold">Business Registration number</td>
+      <!-- #guarantorBusinessRegNo -->
+      <td>{{guarantorBusinessRegNo}}</td><!-- /guarantorBusinessRegNo -->
+    </tr>
+    <tr>
+      <td class="bold">Years In Current Business</td>
+      <!-- #guarantorYearsInBusiness -->
+      <td>{{guarantorYearsInBusiness}}</td><!-- /guarantorYearsInBusiness -->
+    </tr>
+    <tr>
+      <td class="bold">Income Details: Gross Income</td>
+      <!-- #guarantorGrossIncome -->
+      <td>{{guarantorGrossIncome}}</td><!-- /guarantorGrossIncome -->
+    </tr>
+    <tr>
+      <td class="bold">Income Details: Profit After Tax</td>
+      <!-- #guarantorNetIncome -->
+      <td>{{guarantorNetIncome}}</td><!-- /guarantorNetIncome -->
+    </tr>
+    <!--/row_guarantorBussiness-->
+    <tr>
+      <td class="bold">Brief Description of Guarantor</td>
+      <!-- #guarantorDescription -->
+      <td>{{guarantorDescription}}</td><!-- /guarantorDescription -->
+    </tr>
+  </table>
+  <!-- /guarantorTable -->
+  <!--/row_guarantorSection-->
+
+  <!--#row_propertySection-->
+  <!-- Section 10.2 -->
+  <p class="section-title">{{propertySectionNo}} Details of properties Offered as Collateral</p>
+  <!-- #propertyTable -->
+  <table>
+    <tr>
+      <th></th>
+      <!-- #propertyHeader -->
+      <th>{{propertyHeaderLabel}}</th>
+      <!-- /propertyHeader -->
+    </tr>
+    <tr>
+      <td class="bold">Property type</td><!-- #propType -->
+      <td>{{propType}}</td><!-- /propType -->
+    </tr>
+    <tr>
+      <td class="bold">Deed No.</td><!-- #propDeedNo -->
+      <td>{{propDeedNo}}</td><!-- /propDeedNo -->
+    </tr>
+    <tr>
+      <td class="bold">Deed Registration Date</td><!-- #propDeedRegDate -->
+      <td>{{propDeedRegDate}}</td><!-- /propDeedRegDate -->
+    </tr>
+    <tr>
+      <td class="bold">Lot No.</td><!-- #propLotNo -->
+      <td>{{propLotNo}}</td><!-- /propLotNo -->
+    </tr>
+    <tr>
+      <td class="bold">Extent of Land</td><!-- #propExtentOfLand -->
+      <td>{{propExtentOfLand}}</td><!-- /propExtentOfLand -->
+    </tr>
+    <tr>
+      <td class="bold">Survey Plan No.</td><!-- #propSurveyPlanNo -->
+      <td>{{propSurveyPlanNo}}</td><!-- /propSurveyPlanNo -->
+    </tr>
+    <tr>
+      <td class="bold">Survey Plan Date</td><!-- #propSurveyPlanDate -->
+      <td>{{propSurveyPlanDate}}</td><!-- /propSurveyPlanDate -->
+    </tr>
+    <tr>
+      <td class="bold">Security Description</td><!-- #propSecurityDesc -->
+      <td>{{propSecurityDesc}}</td><!-- /propSecurityDesc -->
+    </tr>
+    <tr>
+      <td class="bold">Market Value</td><!-- #propMarketValue -->
+      <td>{{propMarketValue}}</td><!-- /propMarketValue -->
+    </tr>
+    <tr>
+      <td class="bold">Forced Sale Value</td><!-- #propForcedSaleValue -->
+      <td>{{propForcedSaleValue}}</td><!-- /propForcedSaleValue -->
+    </tr>
+    <tr>
+      <td class="bold">Assumed Property Value</td><!-- #assumedPropVal -->
+      <td>{{assumedPropVal}}</td><!-- /assumedPropVal -->
+    </tr>
+    <tr>
+      <td class="bold">Standard LTV Ratio</td><!-- #propStandardLTV -->
+      <td>{{propStandardLTV}}</td><!-- /propStandardLTV -->
+    </tr>
+    <tr>
+      <td class="bold">Collateral Value as per Standard LTV ratio</td><!-- #propCollateralValue -->
+      <td>{{propCollateralValue}}</td><!-- /propCollateralValue -->
+    </tr>
+    <tr>
+      <td class="bold">Proposed LTV ratio</td><!-- #propProposedLTV -->
+      <td>{{propProposedLTV}}</td><!-- /propProposedLTV -->
+    </tr>
+  </table>
+  <!-- /propertyTable -->
+  <!--/row_propertySection-->
+
+  <!--#row_vehicleSection-->
+  <!-- Section 10.3 -->
+  <p class="section-title">{{vehicleSectionNo}} Details of Vehicle Offered as Collateral</p>
+  <!-- #vehicleTable -->
+  <table>
+    <tr>
+      <th></th>
+      <!-- #vehicleHeader -->
+      <th>{{vehicleHeaderLabel}}</th>
+      <!-- /vehicleHeader -->
+    </tr>
+    <tr>
+      <td class="bold">Vehicle type</td><!-- #vehType -->
+      <td>{{vehType}}</td><!-- /vehType -->
+    </tr>
+    <tr>
+      <td class="bold">Manufacture</td><!-- #vehManufacture -->
+      <td>{{vehManufacture}}</td><!-- /vehManufacture -->
+    </tr>
+    <tr>
+      <td class="bold">Model</td><!-- #vehModel -->
+      <td>{{vehModel}}</td><!-- /vehModel -->
+    </tr>
+    <tr>
+      <td class="bold">Fuel Type</td><!-- #vehFuelType -->
+      <td>{{vehFuelType}}</td><!-- /vehFuelType -->
+    </tr>
+    <tr>
+      <td class="bold">Year of Manufacture</td><!-- #vehYearOfManufacture -->
+      <td>{{vehYearOfManufacture}}</td><!-- /vehYearOfManufacture -->
+    </tr>
+    <tr>
+      <td class="bold">Country of Origin</td><!-- #vehCountryOfOrigin -->
+      <td>{{vehCountryOfOrigin}}</td><!-- /vehCountryOfOrigin -->
+    </tr>
+    <tr>
+      <td class="bold">Chassis No</td><!-- #vehChassisNo -->
+      <td>{{vehChassisNo}}</td><!-- /vehChassisNo -->
+    </tr>
+    <tr>
+      <td class="bold">Engine No</td><!-- #vehEngineNo -->
+      <td>{{vehEngineNo}}</td><!-- /vehEngineNo -->
+    </tr>
+    <tr>
+      <td class="bold">Registration status</td><!-- #vehRegStatus -->
+      <td>{{vehRegStatus}}</td><!-- /vehRegStatus -->
+    </tr>
+    <tr>
+      <td class="bold">Reg: No</td><!-- #vehRegNo -->
+      <td>{{vehRegNo}}</td><!-- /vehRegNo -->
+    </tr>
+    <tr>
+      <td class="bold">Serial Number</td><!-- #vehSerialNo -->
+      <td>{{vehSerialNo}}</td><!-- /vehSerialNo -->
+    </tr>
+    <tr>
+      <td class="bold">Market Value</td><!-- #vehMarketValue -->
+      <td>{{vehMarketValue}}</td><!-- /vehMarketValue -->
+    </tr>
+    <tr>
+      <td class="bold">Forced Sale Value</td><!-- #vehForcedSaleValue -->
+      <td>{{vehForcedSaleValue}}</td><!-- /vehForcedSaleValue -->
+    </tr>
+    <tr>
+      <td class="bold">Standard LTV Ratio</td><!-- #vehStandardLTV -->
+      <td>{{vehStandardLTV}}</td><!-- /vehStandardLTV -->
+    </tr>
+    <tr>
+      <td class="bold">Proposed LTV ratio</td><!-- #vehProposedLTV -->
+      <td>{{vehProposedLTV}}</td><!-- /vehProposedLTV -->
+    </tr>
+    <tr>
+      <td class="bold">Purchase Value</td><!-- #vehPurchaseValue -->
+      <td>{{vehPurchaseValue}}</td><!-- /vehPurchaseValue -->
+    </tr>
+    <tr>
+      <td class="bold">Name of the valuer</td><!-- #vehValuerName -->
+      <td>{{vehValuerName}}</td><!-- /vehValuerName -->
+    </tr>
+    <tr>
+      <td class="bold">Valuation Date</td><!-- #vehValuationDate -->
+      <td>{{vehValuationDate}}</td><!-- /vehValuationDate -->
+    </tr>
+  </table>
+  <!-- /vehicleTable -->
+  <!--/row_vehicleSection-->
+
+
+  <!--#row_timeDeposit-->
+  <!-- Section 10.4 -->
+  <p class="section-title">{{timeDepositSectionNo}} Details of Deposits Offered as Collateral</p>
+  <table>
+    <tr>
+      <th>Product Name</th>
+      <th>Account Type</th>
+      <th>Account No</th>
+      <th>Amount</th>
+      <th>Interest rate</th>
+      <th>Renewal frequency</th>
+    </tr>
+    <!-- #depositDetails -->
+    <tr>
+      <td>{{depositProductName}}</td>
+      <td>{{depositAccountType}}</td>
+      <td style="text-align: center;">{{depositAccountNo}}</td>
+      <td style="text-align: right;">{{depositAmount}}</td>
+      <td style="text-align: center;">{{depositInterestRate}}</td>
+      <td style="text-align: center;">{{depositRenewalFreq}}</td>
+    </tr>
+    <!-- /depositDetails -->
+    <tr>
+      <td colspan="3" class="bold">Total</td>
+      <td style="text-align: right;">{{totalDepositAmounts}}</td>
+      <td colspan="2"></td>
+    </tr>
+  </table>
+  <!--/row_timeDeposit-->
+
+
+  <!--#row_goldPledgeSection-->
+  <!-- Section 10.5 -->
+  <p class="section-title">{{goldPledgeSectionNo}} Details of Gold Pledge Offered as Collateral</p>
+  <table>
+    <tr>
+      <th>Gross weight of Gold</th>
+      <th>Net Weight of Gold</th>
+      <th>Cartage</th>
+      <th>Total Value</th>
+    </tr>
+    <!-- #goldPledgeDetails -->
+    <tr>
+      <td style="text-align: right;">{{goldGrossWeight}}</td>
+      <td style="text-align: right;">{{goldNetWeight}}</td>
+      <td style="text-align: right;">{{goldCartage}}</td>
+      <td style="text-align: right;">{{goldTotalValue}}</td>
+    </tr>
+    <!-- /goldPledgeDetails -->
+  </table>
+  <!--/row_goldPledgeSection-->
+
+
+  <!--#row_machinerySection-->
+  <!-- Section 10.6 -->
+  <p class="section-title">{{machinerySectionNo}} Details of Machineries Offered as Collateral</p>
+  <!-- #machineryTable -->
+  <table>
+    <tr>
+      <th></th>
+      <!-- #machineryHeader -->
+      <th>{{machineryHeaderLabel}}</th>
+      <!-- /machineryHeader -->
+    </tr>
+    <tr>
+      <td class="bold">Type of Machine</td><!-- #machType -->
+      <td>{{machType}}</td><!-- /machType -->
+    </tr>
+    <tr>
+      <td class="bold">Model Number</td><!-- #machModelNo -->
+      <td>{{machModelNo}}</td><!-- /machModelNo -->
+    </tr>
+    <tr>
+      <td class="bold">Year of Manufacture</td><!-- #machYearOfManufacture -->
+      <td>{{machYearOfManufacture}}</td><!-- /machYearOfManufacture -->
+    </tr>
+    <tr>
+      <td class="bold">Country of Origin</td><!-- #machCountryOfOrigin -->
+      <td>{{machCountryOfOrigin}}</td><!-- /machCountryOfOrigin -->
+    </tr>
+    <tr>
+      <td class="bold">Serial Number</td><!-- #machSerialNo -->
+      <td>{{machSerialNo}}</td><!-- /machSerialNo -->
+    </tr>
+    <tr>
+      <td class="bold">Machine Value</td><!-- #machMachineValue -->
+      <td>{{machMachineValue}}</td><!-- /machMachineValue -->
+    </tr>
+    <tr>
+      <td class="bold">Market Value</td><!-- #machMarketValue -->
+      <td>{{machMarketValue}}</td><!-- /machMarketValue -->
+    </tr>
+    <tr>
+      <td class="bold">Forced Sale Value</td><!-- #machForcedSaleValue -->
+      <td>{{machForcedSaleValue}}</td><!-- /machForcedSaleValue -->
+    </tr>
+    <tr>
+      <td class="bold">Standard LTV Ratio</td><!-- #machStandardLTV -->
+      <td>{{machStandardLTV}}</td><!-- /machStandardLTV -->
+    </tr>
+    <tr>
+      <td class="bold">Proposed LTV ratio</td><!-- #machProposedLTV -->
+      <td>{{machProposedLTV}}</td><!-- /machProposedLTV -->
+    </tr>
+    <tr>
+      <td class="bold">Name of the valuer</td><!-- #machValuerName -->
+      <td>{{machValuerName}}</td><!-- /machValuerName -->
+    </tr>
+    <tr>
+      <td class="bold">Valuation Date</td><!-- #machValuationDate -->
+      <td>{{machValuationDate}}</td><!-- /machValuationDate -->
+    </tr>
+  </table>
+  <!-- /machineryTable -->
+  <!--/row_machinerySection-->
+
+
+  <!--#row_insuranceSection-->
+  <!-- Section 10.7 -->
+  <p class="section-title">{{insuranceSectionNo}} Details of Insurance Policies</p>
+  <!-- #insuranceTable -->
+  <table>
+    <tr>
+      <th></th>
+      <!-- #insuranceHeader -->
+      <th>{{insuranceHeaderLabel}}</th>
+      <!-- /insuranceHeader -->
+    </tr>
+    <tr>
+      <td class="bold">Policy Holder Name</td><!-- #insPolicyHolder -->
+      <td>{{insPolicyHolder}}</td><!-- /insPolicyHolder -->
+    </tr>
+    <tr>
+      <td class="bold">Name of the Insurance Company</td><!-- #insCompanyName -->
+      <td>{{insCompanyName}}</td><!-- /insCompanyName -->
+    </tr>
+    <tr>
+      <td class="bold">Policy Number</td><!-- #insPolicyNo -->
+      <td>{{insPolicyNo}}</td><!-- /insPolicyNo -->
+    </tr>
+    <tr>
+      <td class="bold">Policy Date</td><!-- #insPolicyDate -->
+      <td>{{insPolicyDate}}</td><!-- /insPolicyDate -->
+    </tr>
+    <tr>
+      <td class="bold">Policy Expire Date</td><!-- #insPolicyExpireDate -->
+      <td>{{insPolicyExpireDate}}</td><!-- /insPolicyExpireDate -->
+    </tr>
+    <tr>
+      <td class="bold">Value of Premium</td><!-- #insPremiumValue -->
+      <td>{{insPremiumValue}}</td><!-- /insPremiumValue -->
+    </tr>
+    <tr>
+      <td class="bold">Remaining Number of Premium</td><!-- #insRemainingPremium -->
+      <td>{{insRemainingPremium}}</td><!-- /insRemainingPremium -->
+    </tr>
+    <tr>
+      <td class="bold">Due/Arrears Premium</td><!-- #insArrearsPremium -->
+      <td>{{insArrearsPremium}}</td><!-- /insArrearsPremium -->
+    </tr>
+    <tr>
+      <td class="bold">Premium Frequency</td><!-- #insPremiumFreq -->
+      <td>{{insPremiumFreq}}</td><!-- /insPremiumFreq -->
+    </tr>
+    <tr>
+      <td class="bold">Surrender Value</td><!-- #insSurrenderValue -->
+      <td>{{insSurrenderValue}}</td><!-- /insSurrenderValue -->
+    </tr>
+  </table>
+  <!-- /insuranceTable -->
+  <!--/row_insuranceSection-->
+
+
+  <!--#row_leaseSection-->
+  <!-- Section 10.8 -->
+  <p class="section-title">{{leaseSectionNo}} Lease Agreement Details</p>
+  <!-- #leaseTable -->
+  <table>
+    <tr>
+      <th></th>
+      <!-- #leaseHeader -->
+      <th>{{leaseHeaderLabel}}</th>
+      <!-- /leaseHeader -->
+    </tr>
+    <tr>
+      <td class="bold">Lease Type</td><!-- #leaseType -->
+      <td>{{leaseType}}</td><!-- /leaseType -->
+    </tr>
+    <tr>
+      <td class="bold">Lease Agreement No</td><!-- #leaseAgreementNo -->
+      <td>{{leaseAgreementNo}}</td><!-- /leaseAgreementNo -->
+    </tr>
+    <tr>
+      <td class="bold">Lease Agreement Date</td><!-- #leaseAgreementDate -->
+      <td>{{leaseAgreementDate}}</td><!-- /leaseAgreementDate -->
+    </tr>
+    <tr>
+      <td class="bold">Lease Agreement Value</td><!-- #leaseAgreementValue -->
+      <td>{{leaseAgreementValue}}</td><!-- /leaseAgreementValue -->
+    </tr>
+    <tr>
+      <td class="bold">Lease Name</td><!-- #leaseName -->
+      <td>{{leaseName}}</td><!-- /leaseName -->
+    </tr>
+    <tr>
+      <td class="bold">Lessor Name</td><!-- #leaseLessorName -->
+      <td>{{leaseLessorName}}</td><!-- /leaseLessorName -->
+    </tr>
+    <tr>
+      <td class="bold">Lease Agreement Period From</td><!-- #leasePeriodFrom -->
+      <td>{{leasePeriodFrom}}</td><!-- /leasePeriodFrom -->
+    </tr>
+    <tr>
+      <td class="bold">Lease Agreement Period To</td><!-- #leasePeriodTo -->
+      <td>{{leasePeriodTo}}</td><!-- /leasePeriodTo -->
+    </tr>
+    <tr>
+      <td class="bold">Rental Amount</td><!-- #leaseRentalAmount -->
+      <td>{{leaseRentalAmount}}</td><!-- /leaseRentalAmount -->
+    </tr>
+  </table>
+  <!-- /leaseTable -->
+  <!--/row_leaseSection-->
+
+  <!-- Section 10.9 -->
+  <p class="section-title">{{overallSectionNo}} Valuation Summary</p>
+  <table>
+    <tr>
+      <td class="bold">Total Market Value (Rs.)</td>
+      <td style="text-align: right;">{{overallTotalMarketValue}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Assumed Collateral value</td>
+      <td style="text-align: right;">{{overallAssumedCollateralValue}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Total Force Sale Value (Rs.)</td>
+      <td style="text-align: right;">{{overallTotalForceSaleValue}}</td>
+    </tr>
+    <tr>
+      <td class="bold">LTV ratio</td>
+      <td style="text-align: right;">{{overallLTVRatio}}</td>
+    </tr>
+  </table>
+
+  <!-- Section 11 -->
+  <p class="section-title">{{secNo_deviations}} Summary of Facility Deviations</p>
+
+  <p class="sub-section-title">{{subNo_crib}} CRIB deviation</p>
+  <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+    <colgroup>
+      <col style="width: 8%"> <!-- Customer Type -->
+      <col style="width: 10%"> <!-- Deviation Requested For -->
+      <col style="width: 8%"> <!-- Facility Type -->
+      <col style="width: 7%"> <!-- Ownership -->
+      <col style="width: 8%"> <!-- Amount Granted -->
+      <col style="width: 8%"> <!-- Current Balance -->
+      <col style="width: 8%"> <!-- Arrears Amount -->
+      <col style="width: 8%"> <!-- Date pass Due -->
+      <col style="width: 6%"> <!-- Status -->
+      <col style="width: 12%"> <!-- Justification -->
+      <col style="width: 9%"> <!-- Approved/Reject -->
+      <col style="width: 8%"> <!-- User ID -->
+    </colgroup>
+    <tr>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Customer Type</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Deviation Requested For</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Facility Type</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Ownership</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Amount Granted</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Current Balance</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Arrears Amount</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Date pass Due</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Status</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Justification</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        Approved/Reject</th>
+      <th
+        style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">
+        User ID</th>
+    </tr>
+
+    <!-- #cribDeviations -->
+    <tr>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribCustomerType}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribDevDeviationFor}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribDevFacilityType}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribDevOwnership}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribDevAmountGranted}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribDevCurrentBalance}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribDevArrearsAmount}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribDevDatePassDue}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribDevStatus}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribDevJustification}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribDevApprovedReject}}</td>
+      <td style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+        {{cribDevUserID}}</td>
+    </tr>
+    <!-- /cribDeviations -->
+  </table>
+
+  <p class="sub-section-title">{{subNo_intRate}} Interest rate deviation</p>
+  <table>
+    <tr>
+      <th>Customer Type</th>
+      <th>Product /Circular rate</th>
+      <th>Proposed concession %</th>
+      <th>Effective Interest %</th>
+      <th>Justification</th>
+      <th>Approved/Reject</th>
+      <th>User ID</th>
+    </tr>
+    <!-- #intRateDeviations -->
+    <tr>
+      <td>{{irDevCustomerType}}</td>
+      <td>{{irDevProductRate}}</td>
+      <td>{{irDevProposedConcession}}</td>
+      <td>{{irDevEffectiveInterest}}</td>
+      <td>{{irDevJustification}}</td>
+      <td>{{irDevApprovedReject}}</td>
+      <td>{{irDevUserID}}</td>
+    </tr>
+    <!-- /intRateDeviations -->
+  </table>
+
+  <p class="sub-section-title">{{subNo_otherDev}} Other Deviations</p>
+  <table>
+    <tr>
+      <th>Customer Type</th>
+      <th>Sub Type of other / CCD Deviation</th>
+      <th>Description of the Deviation</th>
+      <th>Justification</th>
+      <th>Approved/Reject</th>
+      <th>User ID</th>
+    </tr>
+    <!-- #otherDeviations -->
+    <tr>
+      <td>{{otherCustomerType}}</td>
+      <td>{{otherDevSubType}}</td>
+      <td>{{otherDevDescription}}</td>
+      <td>{{otherDevJustification}}</td>
+      <td>{{otherDevApprovedReject}}</td>
+      <td>{{otherDevUserID}}</td>
+    </tr>
+    <!-- /otherDeviations -->
+  </table>
+
+  <!--#row_ccdDeviationSection-->
+  <p class="sub-section-title">{{subNo_ccdDev}} Credit Evaluation Deviation</p>
+  <table>
+    <tr>
+      ><th>CCD Deviation</th>
+      <th>Description of the Deviation</th>
+      <th>Justification</th>
+      <th>Approved/Reject</th>
+      <th>User ID</th>
+    </tr>
+    <!-- #ccdDevDeviations -->
+    <tr>
+      <td>{{ccdDevSubType}}</td>
+      <td>{{ccdDevDescription}}</td>
+      <td>{{ccdDevJustification}}</td>
+      <td>{{ccdDevApprovedReject}}</td>
+      <td>{{ccdDevUserID}}</td>
+    </tr>
+    <!-- /ccdDevDeviations -->
+  </table>
+  <!--/row_ccdDeviationSection-->
+
+
+
+
+  <!-- Section 12 -->
+  <p class="section-title">{{secNo_risk}} Credit Risk Observations</p>
+  <table style="table-layout: fixed; width: 100%;">
+    <colgroup>
+      <col style="width: 75%">
+    </colgroup>
+    <tr>
+      <th>Risk Observations</th>
+      <th>Risk User ID</th>
+      <th>Date</th>
+    </tr>
+    <!-- #riskObservations -->
+    <tr>
+      <td>{{riskObservation}}</td>
+      <td>{{riskObsUserID}}</td>
+      <td>{{riskObsDate}}</td>
+    </tr>
+    <!-- /riskObservations -->
+  </table>
+
+  <p class="section-title">{{subNo_riskConcerns}} Credit Risk Concerns</p>
+  <table style="table-layout: fixed; width: 100%;">
+    <colgroup>
+      <col style="width: 75%">
+    </colgroup>
+    <tr>
+      <th>Risk Concerns</th>
+      <th>Risk User ID</th>
+      <th>Date</th>
+    </tr>
+    <!-- #riskConcerns -->
+    <tr>
+      <td>{{riskConcern}}</td>
+      <td>{{riskConcernUserID}}</td>
+      <td>{{riskConcernDate}}</td>
+    </tr>
+    <!-- /riskConcerns -->
+  </table>
+
+  <p class="section-title">{{subNo_riskOpinion}} Credit Risk Opinion</p>
+  <table style="table-layout: fixed; width: 100%;">
+    <colgroup>
+      <col style="width: 75%">
+    </colgroup>
+    <tr>
+      <th>Risk Opinion</th>
+      <th>Risk User ID</th>
+      <th>Date</th>
+    </tr>
+    <!-- #riskOpinions -->
+    <tr>
+      <td>{{riskOpinion}}</td>
+      <td>{{riskOpinionUserID}}</td>
+      <td>{{riskOpinionDate}}</td>
+    </tr>
+    <!-- /riskOpinions -->
+  </table>
+
+  <p class="section-title">{{subNo_riskRating}} Credit Risk Rating</p>
+  <table style="table-layout: fixed; width: 100%;">
+    <colgroup>
+
+    </colgroup>
+    <tr>
+      <th>Risk Rating</th>
+      <th>Risk Classification</th>
+      <th>User ID</th>
+      <th>Date</th>
+    </tr>
+    <!-- #riskRatings -->
+    <tr>
+      <td>{{riskRating}}</td>
+      <td>{{riskRatingClassification}}</td>
+      <td>{{riskRatingUserID}}</td>
+      <td>{{riskRatingDate}}</td>
+    </tr>
+    <!-- /riskRatings -->
+  </table>
+
+  <!--#row_groupExposureSection-->
+  <!-- Section 13 -->
+  <p class="section-title">{{secNo_group}} Group exposure details</p>
+  <table>
+    <tr>
+      <td class="bold">Name of the Company/Institution</td>
+      <td style="text-align: right;">{{groupCompanyName}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Institution Code</td>
+      <td style="text-align: right;">{{groupInstitutionCode}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Group Exposure/Approved Limit</td>
+      <td style="text-align: right;">{{groupApprovedLimit}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Granted Amount</td>
+      <td style="text-align: right;">{{groupGrantedAmount}}</td>
+    </tr>
+    <tr>
+      <td class="bold">Group Exposure O/S Balance</td>
+      <td style="text-align: right;">{{groupOSBalance}}</td>
+    </tr>
+    <tr>
+      <td class="bold">No of Loans active</td>
+      <td style="text-align: right;">{{groupActiveLoans}}</td>
+    </tr>
+  </table>
+  <!--/row_groupExposureSection-->
+
+  <!-- Section 14 -->
+  <p class="section-title">{{secNo_query}} Query History</p>
+  <table>
+    <tr>
+      <th>Workstep Name</th>
+      <th>Query Type</th>
+      <th>Query Date</th>
+      <th>Raised By</th>
+      <th>Query Details</th>
+      <th>Resolution Comment</th>
+      <th>Resolved By</th>
+      <th>Status</th>
+    </tr>
+    <!-- #queryHistory -->
+    <tr>
+      <td>{{queryWorkstepName}}</td>
+      <td>{{queryType}}</td>
+      <td>{{queryDate}}</td>
+      <td>{{queryRaisedBy}}</td>
+      <td>{{queryRemarks}}</td>
+      <td>{{queryResolutionComment}}</td>
+      <td>{{queryResolvedBy}}</td>
+      <td>{{queryStatus}}</td>
+    </tr>
+    <!-- /queryHistory -->
+  </table>
+
+  <!-- Section 15 -->
+  <p class="section-title">{{secNo_terms}} Facility Terms and Conditions (All the conditions including Branch
+    Maker/Branch checker/CCD/Risk etc..)</p>
+  <table>
+    <tr>
+      <th>Terms and Conditions</th>
+      <th>UserID</th>
+      <th>Workstep Name</th>
+      <th>Date</th>
+    </tr>
+    <!-- #termsConditions -->
+    <tr>
+      <td>{{termsCondition}}</td>
+      <td>{{termsUserID}}</td>
+      <td>{{termsWorkstepName}}</td>
+      <td>{{termsDate}}</td>
+    </tr>
+    <!-- /termsConditions -->
+  </table>
+
+  <!-- Section 16 -->
+  <p class="section-title">{{secNo_limitHist}} Facility Recommendation History</p>
+  <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+    <tr>
+      <th style="width: 14.28%; border: 1px solid #000; padding: 6px; word-wrap: break-word;">Workstep_Name</th>
+      <th style="width: 14.28%; border: 1px solid #000; padding: 6px; word-wrap: break-word;">User_Name</th>
+      <th style="width: 14.28%; border: 1px solid #000; padding: 6px; word-wrap: break-word;">User_ID</th>
+      <th style="width: 14.28%; border: 1px solid #000; padding: 6px; word-wrap: break-word;">Limit Recommended by Bank
+        (Rs.)</th>
+      <th style="width: 14.28%; border: 1px solid #000; padding: 6px; word-wrap: break-word;">Change in Installment
+        Amount (Rs.)</th>
+      <th style="width: 14.28%; border: 1px solid #000; padding: 6px; word-wrap: break-word;">Justification</th>
+      <th style="width: 14.28%; border: 1px solid #000; padding: 6px; word-wrap: break-word;">History Date</th>
+    </tr>
+    <!-- #limitRecommendations -->
+    <tr>
+      <td style="border: 1px solid #000; padding: 6px; word-wrap: break-word;">{{limitWorkstepName}}</td>
+      <td style="border: 1px solid #000; padding: 6px; word-wrap: break-word;">{{limitUserName}}</td>
+      <td style="border: 1px solid #000; padding: 6px; word-wrap: break-word;">{{limitUserID}}</td>
+      <td style="border: 1px solid #000; padding: 6px; word-wrap: break-word; text-align: right;">
+        {{limitRecommendedAmount}}</td>
+      <td style="border: 1px solid #000; padding: 6px; word-wrap: break-word; text-align: right;">
+        {{limitInstallmentChange}}</td>
+      <td style="border: 1px solid #000; padding: 6px; word-wrap: break-word;">{{limitJustification}}</td>
+      <td style="border: 1px solid #000; padding: 6px; word-wrap: break-word;">{{limitHistoryDate}}</td>
+    </tr>
+    <!-- /limitRecommendations -->
+  </table>
+
+  <!-- Section 17 -->
+  <p class="section-title">{{secNo_decision}} Decision History
+    (Confirmation/Deviation/Recommendation/Approval/Risk/Review by SDB users)</p>
+  <table>
+    <tr>
+      <th>Date Time</th>
+      <th>User ID</th>
+      <th>Work step Name</th>
+      <th>Decision</th>
+      <th>Remarks</th>
+    </tr>
+    <!-- #decisionHistory -->
+    <tr>
+      <td>{{decisionDateTime}}</td>
+      <td>{{decisionUserID}}</td>
+      <td>{{decisionWorkstepName}}</td>
+      <td>{{decisionDecision}}</td>
+      <td>{{decisionRemarks}}</td>
+    </tr>
+    <!-- /decisionHistory -->
+  </table>
+
+  <!--#row_eccSection-->
+  <!-- Section 18 -->
+  <p class="section-title">{{secNo_ecc}} Executive Credit Committee Approval History</p>
+  <table>
+    <tr>
+      <th>Name of the ECC Member</th>
+      <th>Action</th>
+      <th>Approved/Not approved Comments</th>
+    </tr>
+    <!-- #eccApprovalHistory -->
+    <tr>
+      <td>{{eccMemberName}}</td>
+      <td>{{eccStatus}}</td>
+      <td>{{eccComments}}</td>
+    </tr>
+    <!-- /eccApprovalHistory -->
+  </table>
+  <!--/row_eccSection-->
+
+</body>
+
+</html>

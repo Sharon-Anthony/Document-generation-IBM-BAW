@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Limit Summary - Annexture 15</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 7mm 6mm 10mm 5mm;
+
+      @bottom-right {
+        content: "Page " counter(page);
+        font-size: 10pt;
+        font-family: "Times New Roman", serif;
+      }
+
+      @bottom-left {
+        content: element(referenceFooter);
+        font-size: 10pt;
+        font-family: "Times New Roman", serif;
+      }
+    }
+
+    #reference-footer {
+      position: running(referenceFooter);
+      font-size: 10pt;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 9pt;
+      margin: 60px;
+      line-height: 1.1;
+    }
+
+    .right {
+      text-align: right;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .bold {
+      font-weight: bold;
+    }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    .section-title {
+      font-weight: bold;
+      margin-bottom: 6px;
+      margin-top: 20px;
+    }
+
+    .sub-section-title {
+      font-weight: bold;
+      margin-top: 14px;
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table,
+    th,
+    td {
+      border: 1px solid black;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #d9d9d9;
+    }
+
+    table[style*="table-layout: fixed"] th,
+    table[style*="table-layout: fixed"] td {
+      padding: 2px 3px;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reference-footer">{{referenceNumber}}</div>
+
+  <!-- Header -->
+  <p class="center bold" style="margin:0;">SANASA DEVELOPMENT BANK PLC - {{branchName}} Branch</p>
+  <p class="center" style="margin:0;">WI Number: {{wiNumber}}</p>
+  <p class="center bold" style="margin:0;">{{loanSubType}} - Rs. {{loanAmountInFigure}}</p>
+
+  <!-- Section 1: Personal Details of the Loan Applicant -->
+  <p class="section-title">1. Personal Details of the Loan Applicant</p>
+  <!-- #coApplicantTable -->
+  <table>
+    <tr>
+      <th style="width:25%;"> </th>
+      <!-- #coApplicantHeader -->
+      <th>{{coApplicantHeaderLabel}}</th>
+      <!-- /coApplicantHeader -->
+    </tr>
+    <tr>
+      <th>Full Name</th>
+      <!-- #coApplicantFullName -->
+      <td>{{fullName}}</td>
+      <!-- /coApplicantFullName -->
+    </tr>
+    <tr>
+      <th>Address</th>
+      <!-- #coApplicantAddress -->
+      <td>{{address}}</td>
+      <!-- /coApplicantAddress -->
+    </tr>
+    <tr>
+      <th>NIC No.</th>
+      <!-- #coApplicantNIC -->
+      <td>{{NIC}}</td>
+      <!-- /coApplicantNIC -->
+    </tr>
+    <tr>
+      <th>Date of Birth</th>
+      <!-- #coApplicantDOB -->
+      <td>{{dateOfBirth}}</td>
+      <!-- /coApplicantDOB -->
+    </tr>
+    <tr>
+      <th>Age</th>
+      <!-- #coApplicantAge -->
+      <td>{{age}}</td>
+      <!-- /coApplicantAge -->
+    </tr>
+    <tr>
+      <th>Marital Status</th>
+      <!-- #coApplicantMaritalStatus -->
+      <td>{{maritalStatus}}</td>
+      <!-- /coApplicantMaritalStatus -->
+    </tr>
+    <tr>
+      <th>Designation</th>
+      <!-- #coApplicantDesignation -->
+      <td>{{designation}}</td>
+      <!-- /coApplicantDesignation -->
+    </tr>
+    <tr>
+      <th>Employer Name &amp; Address<br>(if applicants are businessmen)</th>
+      <!-- #coApplicantEmployer -->
+      <td>{{employerName}}<br>{{employerAddress}}</td>
+      <!-- /coApplicantEmployer -->
+    </tr>
+    <tr>
+      <th>Status of the Current Employment</th>
+      <!-- #coApplicantEmploymentStatus -->
+      <td>{{employmentStatus}}</td>
+      <!-- /coApplicantEmploymentStatus -->
+    </tr>
+    <tr>
+      <th>Retirement Date</th>
+      <!-- #coApplicantRetirementDate -->
+      <td>{{retirementDate}}</td>
+      <!-- /coApplicantRetirementDate -->
+    </tr>
+    <tr>
+      <th>Residual Period</th>
+      <!-- #coApplicantResidualDate -->
+      <td>{{residualDate}}</td>
+      <!-- /coApplicantResidualDate -->
+    </tr>
+  </table>
+  <!-- /coApplicantTable -->
+
+  <!-- Section 2: Loan Details -->
+  <p class="section-title">2. Loan Details</p>
+  <p><span class="bold">2.1 Purpose of the Loan:</span> {{loanPurpose}}</p>
+  <p><span class="bold">2.2 Loan Type:</span> {{loanType}}</p>
+  <p><span class="bold">2.3 Collateral Type:</span> {{collateralTypeMain}}</p>
+  <p><span class="bold">2.4 Recovery Account:</span> {{recoveryAccount}}</p>
+
+  <p class="sub-section-title">2.5 Proposed Loan Details</p>
+  <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+    <colgroup>
+      <col style="width: 12%">  <!-- Product -->
+      <col style="width: 12%">  <!-- Sub Product -->
+      <col style="width: 14%">  <!-- Proposed Loan Amount -->
+      <col style="width: 8%">   <!-- Rate -->
+      <col style="width: 12%">  <!-- Type of Interest -->
+      <col style="width: 11%">  <!-- Period of Month -->
+      <col style="width: 13%">  <!-- Installment -->
+      <col style="width: 18%">  <!-- Grace Period -->
+    </colgroup>
+    <tr>
+      <th style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">Product</th>
+      <th style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">Sub Product</th>
+      <th style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">Proposed Loan Amount (Rs.)</th>
+      <th style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">Rate</th>
+      <th style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">Type of Interest</th>
+      <th style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">Period of Month</th>
+      <th style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">Installment (Rs.)</th>
+      <th style="padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; background-color: #d9d9d9;">Grace Period (If grace period, Months)</th>
+    </tr>
+
+    <!-- #proposedLoanDetails -->
+    <tr>
+      <td style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">{{product}}</td>
+      <td style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">{{subProduct}}</td>
+      <td style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">{{proposedLoanAmount}}</td>
+      <td style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">{{rate}} %</td>
+      <td style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">{{typeOfInterest}}</td>
+      <td style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">{{periodOfMonth}}</td>
+      <td style="text-align: right; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">{{installment}}</td>
+      <td style="text-align: center; padding: 2px 3px; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">{{gracePeriod}}</td>
+    </tr>
+    <!-- /proposedLoanDetails -->
+  </table>
+
+  <p class="sub-section-title">2.6 Top Up Loan Details</p>
+   <!--#row_topupSection-->
+  <table>
+    <tr>
+      <th>Product Name And Type</th>
+      <th>Branch Code</th>
+      <th>Loan Account</th>
+      <th>Loan Amount</th>
+      <th>Outstanding</th>
+      <th>Term in Months</th>
+      <th>Rate of Interest</th>
+    </tr>
+    <!-- #topUpLoanDetails -->
+    <tr>
+      <td>{{productName}}, {{productType}}</td>
+      <td>{{branchCode}}</td>
+      <td>{{loanAccount}}</td>
+      <td>{{loanAmount}}</td>
+      <td>{{outstanding}}</td>
+      <td>{{termInMonths}}</td>
+      <td>{{rateOfInterest}}</td>
+    </tr>
+    <!-- /topUpLoanDetails -->
+  </table>
+    <!--/row_topupSection-->
+</br>
+    {{ isTopUpAvailable}}
+
+  <!-- Section 3: Collateral Details -->
+  <p class="section-title">3. Collateral Details for Proposed Facility</p>
+    <!--#row_colSection-->
+  <table>
+    <tr>
+      <th>Collateral Type</th>
+      <th>Collateral Sub-Type</th>
+      <th>Collateral ID</th>
+      <th>Sequence No</th>
+      <th>Collateral Description</th>
+    </tr>
+    <!-- #collateralDetails -->
+    <tr>
+      <td>{{collateralType}}</td>
+      <td>{{collateralSubType}}</td>
+      <td>{{collateralID}}</td>
+      <td>{{sequenceNo}}</td>
+      <td>{{collateralDescription}}</td>
+    </tr>
+    <!-- /collateralDetails -->
+  </table>
+    <!--/row_colSection-->
+</br>
+  {{isCollateralAvailable}}
+
+  
+  <!-- Section 4: Details of Guarantor -->
+  <p class="section-title">4. Details of Guarantor</p>
+  <!-- #guarantorTable -->
+   <!--#row_guarantorSection-->
+  <table>
+    <tr>
+      <th style="width:30%;"> </th>
+      <!-- #guarantorHeader -->
+      <th>{{guarantorHeaderLabel}}</th>
+      <!-- /guarantorHeader -->
+    </tr>
+    <tr>
+      <th>Full Name</th>
+      <!-- #guarantorFullName -->
+      <td>{{guarantorFullName}}</td>
+      <!-- /guarantorFullName -->
+    </tr>
+    <tr>
+      <th>Age</th>
+      <!-- #guarantorAge -->
+      <td>{{guarantorAge}}</td>
+      <!-- /guarantorAge -->
+    </tr>
+    <tr>
+      <th>Address</th>
+      <!-- #guarantorAddress -->
+      <td>{{guarantorAddress}}</td>
+      <!-- /guarantorAddress -->
+    </tr>
+    <tr>
+      <th>NIC Number</th>
+      <!-- #guarantorNICNumber -->
+      <td>{{guarantorNICNumber}}</td>
+      <!-- /guarantorNICNumber -->
+    </tr>
+    <tr>
+      <th>Occupation</th>
+      <!-- #guarantorDesignation -->
+      <td>{{guarantorDesignation}}</td>
+      <!-- /guarantorDesignation -->
+    </tr>
+    <tr>
+      <th>Name of the Employer<br>(If Guarantor is businessman, Business Name)</th>
+      <!-- #guarantorEmployerName -->
+      <td>{{guarantorEmployerName}}</td>
+      <!-- /guarantorEmployerName -->
+    </tr>
+    <tr>
+      <th>Address of the Employer<br>(If Guarantor is businessman, Business Address)</th>
+      <!-- #guarantorEmployerAddress -->
+      <td>{{guarantorEmployerAddress}}</td>
+      <!-- /guarantorEmployerAddress -->
+    </tr>
+    <tr>
+      <th>Permanent Date</th>
+      <!-- #guarantorPermanentDate -->
+      <td>{{guarantorPermanentDate}}</td>
+      <!-- /guarantorPermanentDate -->
+    </tr>
+    <tr>
+      <th>Retire Date</th>
+      <!-- #guarantorRetireDate -->
+      <td>{{guarantorRetireDate}}</td>
+      <!-- /guarantorRetireDate -->
+    </tr>
+    <tr>
+      <th>Residual Period</th>
+      <!-- #guarantorResidualPeriod -->
+      <td>{{guarantorResidualPeriod}}</td>
+      <!-- /guarantorResidualPeriod -->
+    </tr>
+    <tr>
+      <th>Gross Salary<br>(If Businessman, Business Income Gross)</th>
+      <!-- #guarantorGrossSalary -->
+      <td>{{guarantorGrossSalary}}</td>
+      <!-- /guarantorGrossSalary -->
+    </tr>
+    <tr>
+      <th>Net Salary<br>(If Businessman, Business Income Net)</th>
+      <!-- #guarantorNetSalary -->
+      <td>{{guarantorNetSalary}}</td>
+      <!-- /guarantorNetSalary -->
+    </tr>
+  </table>
+   <!--/row_guarantorSection-->
+</br>
+ {{isGuratntorAvailable}}
+  <!-- /guarantorTable -->
+  
+
+  <!-- Section 5: Special Conditions -->
+  <p class="section-title">5. Special Conditions</p>
+  <table>
+    <tr>
+      <th>Terms and Conditions</th>
+      <th>User ID</th>
+      <th>Workstep Name</th>
+    </tr>
+    <!-- #specialConditions -->
+    <tr>
+      <td>{{termsAndConditions}}</td>
+      <td>{{specialConditionsUserId}}</td>
+      <td>{{specialConditionsWorkStepName}}</td>
+    </tr>
+    <!-- /specialConditions -->
+  </table>
+  
+
+  <!-- Section 6: Deviation -->
+  <p class="section-title">6. Deviation</p>
+  <!-- <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+    <colgroup>
+      <col style="width: 7%">
+      <col style="width: 9%">
+      <col style="width: 9%">
+      <col style="width: 9%">
+      <col style="width: 9%">
+      <col style="width: 8%">
+      <col style="width: 9%">
+      <col style="width: 7%">
+      <col style="width: 10%">
+      <col style="width: 12%">
+      <col style="width: 13%">
+    </colgroup>
+    <tr> -->
+      <!-- <th>Select</th>
+      <th>Date Time</th>
+      <th>Work Step</th>
+      <th>Deviation Raised By</th>
+      <th>Deviation Parameter</th>
+      <th>Deviation Level</th>
+      <th>Deviation Approver</th>
+      <th>Status</th>
+      <th>Deviation Criteria</th>
+      <th>Deviation Approver Comments</th>
+      <th>Comments against Rejected Deviation</th>
+    </tr> -->
+    <!-- #deviationDetails -->
+    <!-- <tr>
+      <td>{{select}}</td>
+      <td>{{dateTime}}</td>
+      <td>{{workStep}}</td>
+      <td>{{deviationRaisedBy}}</td>
+      <td>{{deviationParameter}}</td>
+      <td>{{deviationLevel}}</td>
+      <td>{{deviationApprover}}</td>
+      <td>{{status}}</td>
+      <td>{{deviationCriteria}}</td>
+      <td>{{deviationApproverComments}}</td>
+      <td>{{commentsAgainstRejectedDeviation}}</td>
+    </tr> -->
+    <!-- /deviationDetails -->
+  <!-- </table> -->
+    </br>
+    {{cribTable}}</br></br>
+    {{otherDeviation}}</br></br>
+    {{interestRateDeviationTable}}</br></br>
+    {{ccdDeviation}}</br></br>
+    {{isDeviationThere}}
+
+  <!-- Decision History -->
+  <!-- <p class="section-title">8. Decision History</p> -->
+  <!-- <table>
+    <tr>
+      <th>Date</th>
+      <th>Time</th>
+      <th>User ID</th>
+      <th>Workstep Name</th>
+      <th>Decision</th>
+      <th>Remarks</th>
+    </tr> -->
+    <!-- #decisionHistory -->
+    <!-- <tr>
+      <td>{{date}}</td>
+      <td>{{time}}</td>
+      <td>{{decisionHistoryUserId}}</td>
+      <td>{{decisionHistoryWorkStepName}}</td>
+      <td>{{decision}}</td>
+      <td>{{remarks}}</td>
+    </tr> -->
+    <!-- /decisionHistory -->
+  <!-- </table> -->
+   <p class="section-title">7. Decision History</p>
+  <p class="bold" style="margin-top:20px;"> {{lastApprovalComment}}</p>
+
+</body>
+
+</html>

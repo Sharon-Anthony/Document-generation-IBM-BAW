@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Affidavit Re-Ownership of Land - SANASA Development Bank PLC</title>
+    <style>
+      @page {
+        size: A4; margin: 25.4mm 20mm;
+        @bottom-right {
+          content: "Page 1" ;
+          font-family: "Times New Roman", serif;
+          font-size: 10pt;
+          vertical-align: top;
+          padding-top: 4px;
+         
+        }
+        @bottom-left {
+          content: element(referenceFooter);
+          font-family: "Times New Roman", serif;
+          font-size: 10pt;
+          vertical-align: top;
+          padding-top: 4px;
+         
+        }
+      }
+      body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 20px; line-height: 1.3; color: #000; text-align: justify; }
+      .header { text-align: left; margin-bottom: 16px; }
+      .doc-title { text-align: center; font-weight: bold; font-size: 12pt; margin-bottom: 16px; }
+      .body-text { text-align: justify; margin: 10px 0; }
+      ul.clauses { list-style: none; padding: 0; margin: 0; }
+      ul.clauses li { display: flex; align-items: flex-start; margin-bottom: 8px; text-align: justify; }
+      ul.clauses li::before { content: "-"; min-width: 16px; flex-shrink: 0; }
+      .sig-section { margin-top: 0px; }
+      table { width: 100%; border-collapse: collapse; }
+      td { vertical-align: top; padding: 4px 0; }
+      #reference-footer { position: running(referenceFooter); font-size: 10pt; }
+    </style>
+  </head>
+  <body>
+    <!-- Renders once, in the bottom-left of every page -->
+    <div id="reference-footer">{{referenceNumber}}</div>
+
+    <!-- #applicantSection -->
+
+    <div class="header">
+      <p><strong>SANASA Development Bank PLC</strong></p>
+    </div>
+
+    <div class="doc-title">AFFIDAVIT RE-OWNERSHIP OF LAND</div>
+
+    <div class="body-text">
+      <strong>I {{Name}} (NIC No {{customerNIC}}) </strong> of
+      <strong>{{customerAddress}}</strong>
+    </div>
+
+    <div class="body-text">
+      Do hereby solemnly, sincerely, truly affirm and declare/make oath and say as follows:
+    </div>
+
+    <ol>
+      <li>
+        That I have made an application to the SANASA Development Bank PLC. For
+        an accommodation of Rs. {{approvedLoanAmount}} (Rupees
+        {{approvedLoanAmountInWords}})
+      </li><br>
+      <li>
+        That for securing the repayment of the said accommodation I have
+        executed a registered 
+        {{securityDescription}}
+      </li><br>
+      <li>
+        I do hereby declare that the above land is my sole and exclusive
+        property and not subject to any charge or litigation whatsoever.
+      </li><br>
+    </ol>
+
+    <br />
+    <div class="sig-section">
+      <table style="width: 100%; border-collapse: collapse">
+        <tr>
+          <td style="width: 55%; vertical-align: top">
+            <p style="margin: 0">Signed and affirmed to at</p>
+            <p style="margin: 15px 0 0 0">................................................................</p>
+            <p style="margin: 15px 0 0 0">On this ............................................. day of</p>
+            <p style="margin: 15px 0 0 0">................................................................</p>
+            <p style="margin: 15px 0 0 0">................................................................</p>
+          </td>
+          <td style="width: 45%; vertical-align: top; text-align: center">
+            <p style="margin: 0 0 25px 0">..............................................................</p>
+            <p style="margin: 0">Before me</p>
+            <div style="height: 100px"></div>
+            <p style="margin: 0"><strong>Justice of Peace/ Commissioner of Oaths</strong></p>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- /applicantSection -->
+
+  </body>
+</html>

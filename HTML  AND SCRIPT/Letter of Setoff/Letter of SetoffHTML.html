@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Letter of Setoff - SANASA Development Bank PLC</title>
+  <style>
+    @page { size: A4; margin: 25.4mm 20mm;
+   @bottom-right {
+    content: "Page " counter(page);
+    font-size: 10pt;
+    font-family: "Times New Roman", serif;
+  }
+
+  @bottom-left {
+    content: element(referenceFooter);
+    font-size: 10pt;
+    font-family: "Times New Roman", serif;
+  }
+ }
+
+#reference-footer {
+  position: running(referenceFooter);
+  font-size: 10pt;
+}
+
+    * { box-sizing: border-box; }
+    body { font-family: "Times New Roman", serif; font-size: 10pt; line-height: 1.5; color: #000; padding: 0; }
+    .title-bar { font-family: "Times New Roman", serif;text-align: center; font-weight: bold; font-size: 12pt; margin-bottom: 16pt; }
+    .addressee { margin-bottom: 12pt; }
+    .addressee p { margin: 0; }
+    .salutation { margin-bottom: 10px; }
+    .body-text { text-align: justify; margin-bottom: 12pt; }
+    .signature-block { margin-top: 20pt; }
+    .signature-block p { margin: 3px 0; }
+    @media print { body { margin: 0; max-width: 100%; } }
+  </style>
+</head>
+<body>
+<div id="reference-footer">{{referenceNumber}}</div>
+  <div class="title-bar" style="text-align: left;">LETTER OF SETOFF</div>
+
+  <div class="addressee">
+    <p>The Manager,</p>
+    <p>SANASA Development Bank PLC</p>
+    <p><strong>{{branchName}} BRANCH</strong></p>
+  </div>
+
+  <div class="salutation">
+    <p>Dear Sir / Madam,</p>
+  </div>
+
+  <div class="body-text">
+    I/We <strong>{{applicantsNameall}}</strong> do hereby authorize the SANASA Development Bank PLC to set off, appropriate at any time and at all times hereafter all monies now lying or hereafter to lie to my/our credit now or hereafter to be held by the SANASA Development Bank PLC or any of its offices or branches of which now or hereafter may become due owing or payable by the SANASA Development Bank PLC or any of its offices or branches to me/us in my individual capacity/our joint capacity or in any other capacity whatsoever on accounts, fixed deposit accounts, savings accounts or any other accounts or transaction of whatsoever kind or nature opened or had by me/us whether in my/our own name/s or in any other name style whatsoever or of whether solely or jointly with any other person or corporation in or with the SANASA Development Bank PLC in any of its offices or branches, against all monies now or hereafter to become due owing or payable to the SANASA Development Bank PLC and all its branches or offices on account of loans, credit, advances or other pecuniary aid-assistance and banking facilities afforded by the SANASA Development Bank PLC or any of its offices or branches to me/us and all indebtedness and liabilities in my individual capacity or our joint capacity whatsoever whether solely or jointly with any other person or corporation or whether as principal debtor surety or guarantor whether solely or jointly with any other person or corporation.
+  </div>
+
+  <div class="body-text">
+    I/We hereby declare that this authority to the <strong>SANASA Development Bank PLC</strong> is irrevocable and shall continue to be in full force and virtue until expressly revoked with the consent of the <strong>SANASA Development Bank PLC</strong>.
+  </div>
+
+  <div class="body-text">
+    The <strong>SANASA Development Bank PLC</strong> shall at any time and at all times have the power and authority to exercise the right of set off or lien or appropriation authorized or created hereby without previous notice to me/us and without any previous demand whatsoever made from me/us for payment of any money due by me/us to the <strong>SANASA Development Bank PLC</strong> not withstanding anything to the contrary contained in any written or other law or any contract or writing executed hereafter by me/us of the <strong>SANASA Development Bank PLC</strong>.
+  </div>
+
+  <div class="body-text">
+    I/We hereby further undertake to hold the <strong>SANASA Development Bank PLC</strong> indemnified and saved harmless from and against all losses, damages, interests, costs, charges, expenses &amp; detriment of whatsoever kind or nature consequent on or attributable to the <strong>SANASA Development Bank PLC</strong> acting or purporting to act in the exercise of any right of set off or lien or appropriation in terms hereof and thereby or otherwise dishonouring or orders for payment of money other such like document or demands or withdrawals on or from the <strong>SANASA Development Bank PLC</strong> or any of its offices or branches and made signed or delivered whether under my/our hand alone or jointly with any other person or corporation in my personal capacity/our joint capacity or any other capacity whatsoever on or respect of any account or accounts whatsoever.
+  </div>
+<div style="page-break-before: always; break-before: page;"></div>  
+  <div class="body-text">
+    I/We hereby agree to bind myself/ourselves, my/our heirs, executors and administrators by this writing.
+  </div>
+
+  <div class="signature-block">
+    <!-- #applicantSignature -->
+    <p>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+    <p>Name : <strong>{{applicantsName}}</strong></p>
+    <p>NIC &nbsp;&nbsp;: <strong>{{applicantsNIC}}</strong></p><br>
+    <p>Date &nbsp;: &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+    <br>
+    <!-- /applicantSignature -->
+    <p><strong>Witness:</strong></p><br>
+    <p>1. &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p><br>
+    <p>2. &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+  </div>
+
+</body>
+</html>

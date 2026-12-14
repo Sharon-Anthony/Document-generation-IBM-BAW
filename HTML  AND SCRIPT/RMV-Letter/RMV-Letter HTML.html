@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>RMV Letter - SANASA Development Bank PLC</title>
+  <style>
+       @page { size: A4; margin: 25.4mm 20mm;
+   @bottom-right {
+    content: "" ;
+    font-size: 10pt;
+    font-family: "Times New Roman", serif;
+  }
+
+  @bottom-left {
+    content: element(referenceFooter);
+    font-size: 10pt;
+    font-family: "Times New Roman", serif;
+  }
+ }
+
+ #reference-footer {
+  position: running(referenceFooter);
+  font-size: 10pt;
+}
+    body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 20px; line-height: 1.5; color: #000; }
+    .body-text { text-align: justify; margin: 10px 0; }
+    ul { margin: 6px 0; padding-left: 20px; }
+    ul li { margin: 4px 0; }
+    p { margin: 6px 0; }
+    table { width: 100%; border-collapse: collapse; }
+    td { vertical-align: top; padding: 4px 0; }
+  </style>
+</head>
+<body>
+
+    <!-- #vehicleSection -->
+<div id="reference-footer">{{referenceNumber}}</div>
+  <table>
+    <tr>
+      <td>
+        <p>Date: &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+        <br>
+        <p>Registrar of Motor Vehicles,</p>
+        <p>Department of Motor Traffic,</p>
+        <p>Elvitigala Mawatha,</p>
+        <p>Colombo 05.</p>
+      </td>
+      <td style="text-align:right;">
+        <p>Our Ref No. <strong>{{fileRegistrationNo}}</strong></p>
+      </td>
+    </tr>
+  </table>
+
+  <br>
+  <p>Dear Sir / Madam,</p>
+  <br>
+
+  <p style="font-size: 12pt;"><u><strong>Mortgage bond of Rs. {{mortgagedBondValueInFigures}} on security of Motor vehicle bearing Engine No. {{engineNo}} Chassis No. {{chassisNumber}}</strong></u></p>
+  <br>
+
+  <div class="body-text">
+    We enclose herewith following documents to enable you to register the instrument of mortgage in favour of our bank pertaining to the above vehicle.
+  </div>
+
+<ol>
+    <li>Mortgage bond of Rs. {{approvedLoanAmountInFigures}}</li>
+    <li>MTA 3</li>
+    <li>Copy of National Identity card</li>
+    <li>02 photographs</li>
+    <li>Original CR {{vehicleRegistrationNo}} (if any)</li>
+</ol>
+
+  <div class="body-text">
+    Kindly register the above vehicle in Mortgagor's name <strong>{{nameCurrentOwnerAfterNewRegistration}}</strong> as registered owner and our bank name as mortgagee in your records.
+  </div>
+
+  <br>
+  <p>Yours faithfully,</p>
+  <br>
+  <p>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+  <p><strong>Branch Manager</strong></p>
+  <p><strong>{{branch}} Branch</strong></p>
+
+    <!-- /vehicleSection -->
+
+</body>
+</html>

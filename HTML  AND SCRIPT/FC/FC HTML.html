@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Annexture 13 - Letter of Authority to Deduct Loan Installments - SANASA Development Bank PLC</title>
+  <style>
+   @page {
+      size: A4;
+      margin: 10mm 10mm 10mm 10mm;
+
+      @bottom-right {
+        content: "Page 1";
+        font-size: 10pt;
+        font-family: "Times New Roman", serif;
+      }
+
+      @bottom-left {
+        content: element(referenceFooter);
+        font-size: 10pt;
+        font-family: "Times New Roman", serif;
+      }
+    }
+     #reference-footer {
+      position: running(referenceFooter);
+      font-size: 10pt;
+    }
+
+
+    body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 20px; line-height: 1.5; color: #000; }
+    p { margin: 6px 0; }
+    .subject { font-weight: bold; margin: 0px ; text-align: left; text-transform: uppercase; }
+    .body-text { text-align: justify; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; }
+    td { vertical-align: top; padding: 3px 6px 3px 0; }
+    .col-label {  white-space: nowrap; }
+    .col-value { width: 80%; }
+    .sig-section { margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <div id="reference-footer">{{referenceNumber}}</div>
+
+  <!-- #guarantorSection -->
+
+  <p><strong>FC</strong></p>
+  <br>
+
+<div style="width: fit-content; max-width: 50%; margin-left: auto; text-align: left;">
+  <div>
+    Date: &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;
+  </div>
+  <br>
+
+  <p style="margin:0;">{{nameOfTheGuarantor}}</p>
+  <p style="margin:0;">{{addressOfTheGuarantor}}</p>
+  <br>
+
+
+</div>
+  <br>
+  <p align = "left">{{nameOfTheGuarantorEmployer}}, <br>{{addressOfTheGuarantorEmployer}}</p>
+  <br>
+
+  
+  <p>Loan Account No:...................................... at &nbsp; {{branchName}} BRANCH of SANASA Development Bank PLC</p>
+  <br>
+
+  <div class="subject"><u>LETTER OF AUTHORITY TO DEDUCT LOAN INSTALLMENTS FROM SALARY AND OR OTHER INSTALMENTS</u></div>
+
+  <div class="body-text"> 
+   I hereby grant permission to deduct the monthly loan instalment of Rs.{{installmentAmount}}</strong> from my salary or other benefits and remit to the loan account no ...................................... of SANASA Development Bank PLC <strong>{{branchName}} BRANCH</strong> on behalf of
+    {{borrowerName}} who failed to pay the loan instalment which I {{guarantorName}} signed as a Guarantor.
+  </div>
+
+  <div class="body-text">
+    I grant permission to my employer to remit the outstanding loan balance and interest due by deducting my salary or other terminal benefits to SANASA Development Bank PLC, in the event of my resignation, termination, and interdiction or retirement.
+  </div>
+
+  <div class="body-text">
+    This authority granted by me is irrevocable and will continue to remain in force until the loan is repaid in full.
+  </div>
+
+  <div class="sig-section">
+    <table>
+      <tr>
+        <td class="col-label">Signature</td>
+        <td class="col-value">&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+      </tr>
+      <tr>
+        <td class="col-label">Name</td>
+        <td class="col-value"><strong>{{guarantorName}}</strong></td>
+      </tr>
+      <tr>
+        <td class="col-label">NIC</td>
+        <td class="col-value">{{guarantorNIC}}</td>
+      </tr>
+      <tr>
+        <td class="col-label">Date</td>
+        <td class="col-value">&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- /guarantorSection -->
+
+</body>
+</html>

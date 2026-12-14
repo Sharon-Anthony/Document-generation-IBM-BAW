@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Delivery Order - SANASA Development Bank PLC</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1.75in 20mm 50mm 20mm;
+
+      @bottom-right {
+        content: element(pageLabel);
+        font-size: 10pt;
+        font-family: "Times New Roman", serif;
+      }
+
+      @bottom-left {
+        content: element(referenceFooter);
+        font-size: 10pt;
+        font-family: "Times New Roman", serif;
+      }
+    }
+
+@page :first { margin-top: 50mm; } 
+
+    .label1 {
+      position: running(pageLabel);
+    }
+
+    .label2 {
+      position: running(pageLabel);
+    }
+
+
+    #reference-footer {
+      position: running(referenceFooter);
+      font-size: 10pt;
+    }
+
+    .page-break-before {
+      page-break-before: always;
+    }
+
+    .signature-block {
+      page-break-inside: avoid;
+    }
+
+    .sig-table td {
+      vertical-align: top;
+      padding-right: 100px;
+    }
+
+    .sig-table {
+      page-break-inside: avoid;
+    }
+
+    .sig-table {
+      width: 100%;
+      page-break-inside: avoid;
+    }
+
+    .sig-table td {
+      vertical-align: top;
+    }
+
+    .sig-table p {
+      margin: 25px 0;
+    }
+    
+
+
+
+
+
+    .sub-list {
+      list-style: none;
+      margin: 10px;
+      padding-left: 27px;
+    }
+
+    .sub-list li {
+      list-style: none;
+      margin: 3px 0;
+      padding-left: 30px;
+      text-indent: -30px;
+    }
+
+    .sub-list li span {
+      display: inline-block;
+      width: 30px;
+      text-indent: 0;
+    }
+
+body {
+  margin: 0;              /* was 40px 50px 40px 40px */
+  font-size: 10pt;
+  line-height: 1.15;
+}
+
+    .body-text {
+      text-align: justify;
+      margin: 5px 0;
+    }
+
+    ul {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+
+    ul li {
+      margin: 4px 0;
+      text-align: justify;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    td {
+      vertical-align: top;
+      padding: 4px 0;
+    }
+
+    .page-break {
+      border-top: 2px dashed #000;
+      margin: 15px 0;
+      text-align: center;
+      font-style: italic;
+      color: #555;
+      font-size: 10pt;
+    }
+
+    .sig-table td {
+      width: 50%;
+      padding: 0;
+      margin:0 ;
+    }
+ 
+
+
+ol { margin: 0 !important; padding-left: 20px; }
+ol li { margin: 0 0 2px 0 !important; }
+td { padding: 0 !important; }
+
+p { margin: 0 0 10px 0 !important; }
+.sig-table p { margin: 2px 0 !important; }
+.sub-table { margin: 0 0 0 14px !important; width: 95%; }
+.sub-table td { padding: 0 0 2px 0 !important; }
+
+  </style>
+</head>
+
+<body>
+  <div id="reference-footer">{{referenceNumber}}</div>
+  <!-- #vehicleSection -->
+
+  <div class="label1">Page 1</div>
+
+  <!-- Part 1 - Sent to Supplier -->
+  <table style="width:100%;">
+    <tr>
+      <td style="width:60%; vertical-align:top;">
+        <p><strong>{{SupplierCompanyName}}</strong></p>
+        <p>{{AddressOftheSupplier}}</p>
+      </td>
+
+      <td style="width:40%; vertical-align:top;">
+        <div style="float:right; text-align:left;">
+          <p style="margin:0;">Our Ref: <strong>{{LoanApplicationNo}}</strong></p>
+          <p style="margin:8px 0 0 0;">Date: ................................</p>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <br>
+  <p>Dear Sir,</p>
+  <p align="center" style="font-size: 12pt;">LOAN FACILITY OF Rs. {{LoanAmount}} to</p>
+  <p>{{applicantsNameall}}</p>
+
+  <div class="body-text">
+    We are pleased to confirm that the SANASA DEVELOPMENT BANK PLC has approved a Loan facility of Rs.
+    {{LoanAmount}} (Inclusive of VAT). Having its registered office at No.12, Edmonton Rd,
+    Kirulapone, Colombo 06 (mortgagor) to purchase {{registrationStatus}} {{VehicleModel}} (Chassis No.
+    {{ChassisNo}} and Engine No. {{engineNo}}) as per your Tax Invoice dated
+    {{InvoiceDate}}.
+  </div>
+
+  <ol>
+    <li style="text-align: justify;">A sum of Rs. {{AmountTobePaidToSellerInFigure}}being the amount payable for the sale of above
+      vehicle will be disbursed to you after.</li>
+  </ol>
+  <table style="width:100%; margin-left:27px;">
+    <tr>
+      <td style="width:30px; vertical-align:top;">1.1</td>
+      <td style="text-align:justify;">You undertake to forward the original Tax Invoice addressed to <u>SANASA
+          DEVELOPMENT BANK PLC</u> and the original Valuation Report addressed to <u>SANASA DEVELOPMENT BANK PLC.</u>
+      </td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;">1.2</td>
+      <td style="text-align:justify;">The Vehicle is delivered to the satisfaction of the Borrower.</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;">1.3</td>
+      <td style="text-align:justify;">You undertake to lodge the enclosed Mortgage Bond form at the RMV and forward the
+        Original Certificate of Registration to the Bank.</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;">1.4</td>
+      <td style="text-align:justify;">You undertake to forward the spare keys of the vehicle enclosed in an envelope
+        duly sealed and addressed to me.</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;">1.5</td>
+      <td style="text-align:justify;">You arrange for an inspection of the vehicle, with the duplicate key.</td>
+    </tr>
+  </table>
+  <ol start="2" style="text-align: justify;">
+    <li>Please use the attached MTA 02 when effecting the transfer or Please note that if the vehicle is to be
+      registered under your name first (as a previous owner) before transferring to the Borrower. In such as instance,
+      please request the bank to issue relevant transfer papers. </li>
+    <li>Please note that the SANASA DEVELOPMENT BANK PLC has to be registered as the Mortgagor of the vehicle and the
+      Borrower as its registered user. </li>
+    <li>Please send the duly completed Delivery Order confirming us the vehicle has been handed over to the above
+      mentioned customer within 30 days of this letter. </li>
+  </ol>
+  <br>
+
+  <table class="sig-table" style="width:100%;">
+    <tr>
+      <td style="vertical-align:top; width:50%;">
+        <p>Thanking you</p>
+        <p>Yours faithfully</p>
+        <p><strong>SANASA DEVELOPMENT BANK PLC</strong></p>
+
+        <div style="height:15px;"></div>
+
+
+
+        <div style="height:30px;"></div>
+
+<br>
+        <p>(Authorized Signatory - i)</p>
+        <p>Name : ......................................</p>
+      </td>
+
+      <td style="vertical-align:top; width:50%;">
+        <p>Received the vehicle in good order and condition</p>
+
+        <div style="height:15px;"></div>
+
+        <p>............................................</p>
+        <span style="margin: 0%;">(Borrower)</span><br>
+
+        <div style="height:30px;"></div>
+
+
+        <p>(Authorized Signatory - ii)</p>
+        <p>Name : ......................................</p>
+      </td>
+    </tr>
+  </table>
+<br>
+  <p><em>N.B - All RMV connected charges including additional costs if any to be
+      collected directly from the Borrower.</em></p>
+
+  <div class="page-break-before signature-block"></div>
+  <!-- Page Break / Return Copy -->
+  <div class="label2">Page 2</div>
+  <div style="text-align: right;">— Return to the Bank —</div>
+
+  <!-- Part 2 - Return Copy -->
+  <table style="width:100%;">
+    <tr>
+      <td style="width:60%; vertical-align:top;">
+        <p><strong>{{SupplierCompanyName}}</strong></p>
+        <p>{{AddressOftheSupplier}}</p>
+      </td>
+
+      <td style="width:40%; vertical-align:top;">
+        <div style="float:right; text-align:left;">
+          <p style="margin:0;">Our Ref: <strong>{{LoanApplicationNo}}</strong></p>
+          <p style="margin:8px 0 0 0;">Date: ................................</p>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+
+
+ 
+  <p>Dear Sir,</p>
+  <p align="center" style="font-size: 12pt;"><strong>LOAN FACILITY OF Rs. {{LoanAmount}} to</strong></p>
+  <p>{{mortgagor}}</p>
+
+  <div class="body-text">
+    We are pleased to confirm that the SANASA DEVELOPMENT BANK PLC has approved a Loan facility of Rs.
+    {{LoanAmount}} (Inclusive of VAT). Having its registered office at No.12, Edmonton Rd,
+    Kirulapone, Colombo 06 (mortgagor) to purchase {{registrationStatus}} {{VehicleModel}} (Chassis
+    No. {{ChassisNo}} and Engine No. {{engineNo}}) as per your Tax Invoice dated
+    {{InvoiceDate}}.
+  </div>
+
+  <ol>
+    <li style="text-align: justify;">A sum of Rs. {{AmountTobePaidToSellerInFigure}} being the amount payable for the sale of
+      above vehicle will be disbursed to you after.</li>
+  </ol>
+  <table style="width:100%; margin: 0%; margin-left:22px;">
+    <tr>
+      <td style="width:30px; vertical-align:top;">1.1</td>
+      <td style="text-align:justify;">You undertake to forward the original Tax Invoice addressed to <u>SANASA
+          DEVELOPMENT BANK PLC</u> and the original Valuation Report addressed to <u>SANASA DEVELOPMENT BANK PLC.</u>
+      </td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;">1.2</td>
+      <td style="text-align:justify;">The Vehicle is delivered to the satisfaction of the Borrower.</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;">1.3</td>
+      <td style="text-align:justify;">You undertake to lodge the enclosed Mortgage Bond form at the RMV and forward the
+        Original Certificate of Registration to the Bank.</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;">1.4</td>
+      <td style="text-align:justify;">You undertake to forward the spare keys of the vehicle enclosed in an envelope
+        duly sealed and addressed to me.</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;">1.5</td>
+      <td style="text-align:justify;">You arrange for an inspection of the vehicle, with the duplicate key.</td>
+    </tr>
+  </table>
+  <ol start="2" style="text-align: justify;">
+    <li>Please use the attached MTA 02 when effecting the transfer or Please note that if the vehicle is to be
+      registered under your name first (as a previous owner) before transferring to the Borrower. In such as instance,
+      please request the bank to issue relevant transfer papers. </li>
+    <li>Please note that the SANASA DEVELOPMENT BANK PLC has to be registered as the Mortgagor of the vehicle and the
+      Borrower as its registered user. </li>
+    <li>Please send the duly completed Delivery Order confirming us the vehicle has been handed over to the above
+      mentioned customer within 30 days of this letter. </li>
+  </ol>
+
+
+  <table class="sig-table" style="width:100%; table-layout:fixed; border-collapse:collapse;">
+  <tr>
+    <td style="width:50%;">Thanking you<br>Yours faithfully</td>
+    <td style="width:50%;">Received the vehicle in good order and condition</td>
+  </tr>
+  <tr>
+    <td style="padding-top:20px !important;"><strong>SANASA DEVELOPMENT BANK PLC</strong></td>
+    <td style="padding-top:20px !important;">............................................<br>(Borrower)</td>
+  </tr><br>
+  <tr>
+    <td style="padding-top:25px !important;">(Authorized Signatory - i)</td>
+    <td style="padding-top:25px !important;">(Authorized Signatory - ii)</td>
+  </tr>
+</table>
+<br>
+
+  <p>Supplier Name : ....................................</p>
+  <p>Supplier Signature : ..............................</p>
+  <p>Date : ....................................................</p>
+
+
+  <!-- /vehicleSection -->
+
+</body>
+
+</html>

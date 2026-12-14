@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Receipt - SANASA Development Bank PLC</title>
+    <style>
+        @page {
+            size: A4; 
+            margin: 25.4mm 20mm 10mm 20mm; 
+
+            @bottom-right {
+                font-size: 10pt;
+                font-family: "Times New Roman", serif;
+            }
+
+            @bottom-left {
+                content: element(referenceFooter);
+                font-size: 10pt;
+                font-family: "Times New Roman", serif;
+            }
+        }
+
+        body {
+            font-family: "Times New Roman", serif;
+            font-size: 10pt;
+            margin: 20px;
+            line-height: 1.5;
+            color: #000;
+        }
+
+        .doc-title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 12pt;
+            margin-bottom: 16px;
+        }
+
+        .body-text {
+            text-align: justify;
+            margin: 10px 0;
+        }
+
+        .sig-section p {
+            margin: 3px 0;
+        }
+
+        .receipt-box {
+            border: 1px solid #000;
+            padding: 20px;
+            box-sizing: border-box;
+            width: 100%;
+
+ 
+        }
+
+        #reference-footer {
+            position: running(referenceFooter);
+            font-size: 10pt;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            vertical-align: top;
+            padding: 4px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="reference-footer">{{referenceNumber}}</div>
+
+    <!-- #disbursalSection -->
+    <div class="receipt-box">
+        <div class="doc-title">RECEIPT</div>
+        <p>The Manager,</p>
+        <p>SANASA Development Bank PLC,</p>
+        <p><strong>{{branchName}} Branch.</strong></p><br>
+        
+        <p>Dear Sir,</p>
+     
+        <p><strong>Loan of Rs. {{ApprovedloanAmountInFigures}}</strong></p>
+        
+        <div class="body-text">
+            I/We, <strong>{{applicantsNameall}}</strong> receipt of sum of <strong>Rs.
+                {{disbursementAmount}} (Rupees {{disbursementAmountInWords}} only)</strong> granted acknowledge to us today by way
+            of loan by <strong>SANASA Development Bank PLC, {{branchName}} Branch</strong>
+           
+        </div>
+        
+        <table style="margin-top:20px;">
+            <tr>
+                <td style="width:50%;">
+                    <p><strong>Witness</strong></p>
+                    <p>1. &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+                    <p>2. &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+                </td>
+                <td style="width:50%;">
+                    <p><strong>Yours Faithfully,</strong></p>
+                    {{signatue}}
+                    <br>
+                </td>
+            </tr>
+        </table>
+        <p>Date : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+    </div>
+    <!-- /disbursalSection -->
+</body>
+
+</html>

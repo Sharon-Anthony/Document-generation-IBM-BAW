@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Inter Office Memo - Loan Disbursement</title>
+  <style>
+
+
+
+        @page { size: A4; margin: 25.4mm 20mm 10mm 20mm; 
+   @bottom-right {
+    content: "Page " counter(page);
+    font-size: 10pt;
+    font-family: "Times New Roman", serif;
+  }
+
+  @bottom-left {
+    content: element(referenceFooter);
+    font-size: 10pt;
+    font-family: "Times New Roman", serif;
+  }
+ }
+
+ #reference-footer {
+  position: running(referenceFooter);
+  font-size: 10pt;
+}
+    body { font-family: "Times New Roman", serif; font-size: 10pt; margin: 20px; line-height: 1.5; color: #000; }
+    table { width: 100%; border-collapse: collapse; }
+    td { vertical-align: top; padding: 4px 0; }
+    .label { width: 30%; }
+    .colon { width: 3%; }
+    .value { width: 67%; }
+    .doc-title { text-align: center; font-weight: bold; font-size: 12pt; margin-bottom: 4px; }
+    .sub-title { text-align: center; font-weight: bold; margin-bottom: 16px; }
+    .body-text { text-align: justify; margin: 10px 0; }
+    .checklist { list-style: none; padding: 0; margin: 6px 0; }
+    .checklist li { margin: 4px 0; }
+    .checklist li::before { content: "☐ "; }
+    .sig-table { margin-top: 30px; }
+    .sig-table td { width: 50%; padding: 0; }
+    
+  .form { font-family: Arial, sans-serif; font-size: 10pt; }
+  .form table { width: 100%; border-collapse: collapse; }
+  .form td { padding: 6px 4px; vertical-align: middle; }
+  .form td.label { width: 32%; }
+  .form td.field { width: 18%; }
+
+  .form input[type="text"] {
+    border: 1px solid #000;
+    height: 22px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    font: inherit;
+  }
+  .form input.sm { width: 60px; }
+  .form input.lg { width: 140px; }
+
+  .form p { margin: 10px 0; line-height: 2; }
+  .form p.indent { padding-left: 8px; }
+
+  /* Documents 1-12 */
+.document-table td { padding: 6px 0; vertical-align: middle; }
+.document-table td.doc-text { width: 34%; }
+.document-table td.doc-box  { width: 16%; }
+.document-box { display: inline-block; width: 34px; height: 18px; border: 1px solid #000; }
+
+.items-table td { padding: 8px 0; vertical-align: middle; }
+.items-table td.item-text { width: 88%; text-align: justify; padding-right: 10px; padding-left: 1.5em; text-indent: -1.5em; }
+.items-table td.item-box  { width: 12%; text-align: right; }
+
+
+
+  </style>
+</head>
+<body>
+<div id="reference-footer">{{referenceNumber}}</div>
+  <div style="font-weight:bold; font-size:12pt; text-align:left; margin-bottom:8px;">INTER OFFICE MEMO</div>
+
+<table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+  <tr>
+    <td style="width:50%; padding:0 0 0 0px; font-weight:bold; text-align:left;  font-weight:bold; font-size:12pt; text-align:left; margin-bottom:8px;">SDB BANK</td>
+    <td style="width:50%; padding:0; font-weight:bold; text-align:right;">Institutional Code : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+  </tr>
+</table>
+  <table>
+    <tr>
+      <td class="label">To</td>
+      <td class="colon">-</td>
+      <td class="value">Manager – CAU - &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+    </tr>
+    <tr>
+      <td class="label">From</td>
+      <td class="colon">-</td>
+      <td class="value">Manager - <strong>{{BranchName}}</strong> Branch</td>
+    </tr>
+    <tr>
+      <td class="label">Subject</td>
+      <td class="colon">-</td>
+      <td class="value">Loan disbursement &amp; upload security documents</td>
+    </tr>
+    <tr>
+      <td class="label">Date</td>
+      <td class="colon">-</td>
+      <td class="value">&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+    </tr>
+  </table>
+
+  <div class="body-text">
+    All the relevant security documents were signed by the following customer/s and guarantors, hence request to disburse the loan. The following (ticked) duly completed original security documents has been kept in safe custody at the branch under dual control and scanned and uploaded to Credit App under below file number.
+  </div>
+
+  <table>
+    <tr>
+      <td class="label">1. Customer Name</td>
+      <td class="colon">:</td>
+      <td class="value">
+       
+        {{applicantsName}}</strong><br>
+  
+      </td>
+    </tr>
+    <tr>
+      <td class="label">2. NIC No.</td>
+      <td class="colon">:</td>
+      <td class="value">
+      
+       {{applicantsNIC}}</strong><br>
+   
+      </td>
+    </tr>
+    <tr>
+      <td class="label">3. Customer savings a/c No. &amp; <span style="padding: 0 0 0 15px;"> Recovery a/c No. </span></td>
+      <td class="colon">:</td>
+      <td class="value"><strong>{{RecoveryAccount}}</strong></td>
+    </tr>
+    <tr>
+      <td class="label">4. Cost Centre</td>
+      <td class="colon">:</td>
+      <td class="value">&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+    </tr>
+  </table>
+
+  <p style="margin-top:12px;"><strong>Particulars of documents. Please tick completed documents.</strong></p>
+
+  <div class="form">
+<table class="document-table">
+  <tr><td class="doc-text">1. Application</td><td class="doc-box"><span class="document-box"></span></td>
+      <td class="doc-text">7. FC forms</td><td class="doc-box"><span class="document-box"></span></td></tr>
+  <tr><td class="doc-text">2. Pro-note</td><td class="doc-box"><span class="document-box"></span></td>
+      <td class="doc-text">8. FA / FB forms</td><td class="doc-box"><span class="document-box"></span></td></tr>
+  <tr><td class="doc-text">3. Letter of Offer</td><td class="doc-box"><span class="document-box"></span></td>
+      <td class="doc-text">9. CRIB Charges Recovered</td><td class="doc-box"><span class="document-box"></span></td></tr>
+  <tr><td class="doc-text">4. Guarantee bond</td><td class="doc-box"><span class="document-box"></span></td>
+      <td class="doc-text">10. Guarantor CIF Numbers</td><td class="doc-box"><span class="document-box" style="width:80px;"></span></td></tr>
+  <tr><td class="doc-text">5. Limit paper</td><td class="doc-box"><span class="document-box"></span></td>
+      <td class="doc-text">11. Recovery date &amp; month</td><td class="doc-box"><span class="document-box" style="width:80px;"></span></td></tr>
+  <tr><td class="doc-text">6. Letter of Setoff</td><td class="doc-box"><span class="document-box"></span></td>
+      <td class="doc-text">12. CRIB Charges Recovered</td><td class="doc-box"><span class="document-box" style="width:80px;"></span></td></tr>
+</table>
+
+<table class="items-table">
+  <tr>
+    <td class="item-text">13. I have confirmed that according to the FA &amp; FB forms, balance salary / Instalment / pension of the applicant remits to the SDB Bank.</td>
+    <td class="item-box"><span class="document-box"></span></td>
+  </tr>
+  <tr>
+    <td class="item-text">14. Account Numbers of the relevant Insurance Companies are attached with the invoice.</td>
+    <td class="item-box"><span class="document-box"></span></td>
+  </tr>
+  <tr>
+    <td class="item-text">15. Original seen seal placed by authorized officer for Applicant's &amp; Guarantors NIC &amp; copy of other support documents.</td>
+    <td class="item-box"><span class="document-box"></span></td>
+  </tr>
+</table>
+{{additionalTerms}}
+</div>
+
+  <table class="sig-table" style="margin-top:30px;">
+    <tr>
+      <td>
+        <p>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+        <p><strong>Manager / Act. Manager</strong></p>
+        <p>Name : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+        <p>EPF No : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+      </td>
+      <td>
+        <p>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+        <p><strong>Assistant Manager / Credit Support Officer</strong></p>
+        <p>Name : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+        <p>EPF No : &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

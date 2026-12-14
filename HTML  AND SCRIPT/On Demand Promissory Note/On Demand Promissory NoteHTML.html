@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Promissory Note - SANASA Development Bank PLC</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 16.8mm 10mm 26.8mm;
+
+
+      @bottom-right {
+        content: "Page " counter(page);
+        font-family: "Times New Roman", serif;
+        font-size: 10pt;
+        vertical-align: top;
+        padding-top: 4px;
+        border-top: 1px solid #ccc;
+      }
+
+      @bottom-left {
+        content: element(referenceFooter);
+        font-family: "Times New Roman", serif;
+        font-size: 10pt;
+        vertical-align: top;
+        padding-top: 4px;
+        border-top: 1px solid #ccc;
+      }
+
+    }
+
+    /* This div is pulled out of the flow and placed in @bottom-left */
+    #reference-footer {
+      position: running(referenceFooter);
+      font-size: 10pt;
+    }
+
+    body {
+      font-family: "Times New Roman", serif;
+      font-size: 10pt;
+      margin: 0;
+      line-height: 1.5;
+      color: #000;
+    }
+
+
+    .main-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #000;
+      table-layout: fixed;
+    }
+
+    .main-table td {
+      border: 1px solid #000;
+      vertical-align: top;
+      padding: 0 1.9mm;
+      height: 138.6mm;
+    }
+
+   .left-col {
+  width: 52mm;
+  max-width: 52mm;
+}
+
+    .right-col {
+      width: 68.5%;
+    }
+
+    .left-col p {
+      margin: 4px 0;
+    }
+
+    /* numbered items with hanging indent */
+    .left-col .item {
+      padding-left: 4mm;
+      text-indent: -4mm;
+    }
+
+    .left-col .item .num {
+      display: inline-block;
+      width: 4mm;
+      text-indent: 0;
+    }
+
+    /* bold amount lines, aligned with the item text */
+    .left-col .value {
+      padding-left: 4mm;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .left-col .center {
+      text-align: center;
+    }
+
+ .left-col .initial-line {
+  border-top: 1px dotted #000;
+  width: 64%;
+  margin: 20mm auto 0;
+}
+
+    .initials-note {
+      margin-top: 10px;
+      font-style: italic;
+      font-size: 10pt;
+    }
+
+    .pronote-title {
+      text-align: left;
+      font-weight: bold;
+      font-size: 12pt;
+      margin-bottom: 10px;
+    }
+
+    .pronote-body {
+      text-align: justify;
+    }
+
+    .pronote-body p {
+      margin: 6px 0;
+    }
+
+    .sig-section {
+      margin-top: 10px;
+    }
+
+    .sig-section p {
+      margin: 4px 0;
+    }
+
+    @media print {
+      body {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="reference-footer">{{referenceNumber}}</div>
+
+  <table class="main-table">
+    <colgroup>
+  <col style="width: 52mm;">
+  <col>
+</colgroup>
+    <tr>
+
+      <!-- Left Column -->
+<td class="left-col" style="width: 52mm;">
+  <p class="item"><span class="num">1.</span>Capital sum borrowed</p>
+  <p class="value">Rs {{loanAmount}}</p>
+
+  <p class="item"><span class="num">2.</span>Interest, Premium, or Charges deducted, or Paid in advance</p>
+  <p class="value">Rs&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+
+  <p class="item"><span class="num">3.</span>Rate of interest per centum per annum {{rate}}%</p>
+
+  <div class="initial-line"></div>
+  <p class="center">To be initialed</p>
+</td>
+
+      <!-- Right Column -->
+      <td class="right-col">
+        <div class="pronote-title">ON DEMAND PRONOTE</div>
+        <div class="pronote-title">Rs. {{loanAmount}} </div>
+
+        <div class="pronote-body">
+          <p>
+            On demand I/We the undersigned, <br><strong>{{applicantName}}</strong><br>
+            of <br><strong>{{address}}</strong><br>
+            Promise/s to pay the <strong>SANASA DEVELOPMENT BANK PLC {{branchName}} Branch
+              or order the sum of Rupees {{loanAmountInWords}} only</strong>
+            (<strong>Rs. {{loanAmount}}</strong>) in Currency of Sri Lanka for value received with interest thereon at
+            the rate of <strong>{{rate}}% ({{rateType}})</strong> per centum per annum from the date hereof.
+            <br>
+            <br>
+          </p>
+        </div>
+
+        <div class="sig-section">
+          <p>{{signature}}</p>
+
+          <p><strong>Witness:</strong></p>
+
+          <p>1.
+            &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;
+          </p>
+          </br>
+
+          <p>2.
+            &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;
+          </p>
+
+
+          </br>
+
+          <p>Date :
+            &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;
+          </p>
+        </div>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+
+</html>

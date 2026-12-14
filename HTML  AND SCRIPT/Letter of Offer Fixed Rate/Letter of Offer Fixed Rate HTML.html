@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Letter of Offer (Fixed Rate) - SANASA Development Bank PLC</title>
+  <style>
+    @page {
+  size: A4;
+  margin: 20mm 20mm 25mm 20mm;
+
+
+  @bottom-right {
+    content: "Page " counter(page);
+    font-size: 10pt;
+  }
+
+  @bottom-left {
+    content: element(referenceFooter);
+    font-size: 10pt;
+  }
+}
+
+
+@page :first {
+  margin-top: 2in;
+}
+
+body {
+  orphans: 3;
+  widows: 3;
+}
+    body {
+  margin: 0;
+  padding: 0;
+  font-family: "Times New Roman", serif;
+  font-size: 10pt;
+  line-height: 1.3;
+  color: #000;
+  margin-top: 2in;
+}
+    p { margin: 6px 0; }
+    .subject { font-weight: bold; margin: 16px 0; }
+    .section-heading { font-weight: bold; font-size: 12pt; margin: 16px 0 8px 0; text-transform: uppercase; }
+    .body-text { text-align: justify; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; }
+    td { vertical-align: top; padding: 3px 6px 3px 0; }
+    .col-num { width: 5%; white-space: nowrap; }
+    .col-label { width: 25%; white-space: nowrap; }
+    .col-colon { width: 3%; }
+    .col-value { width: 67%; text-align: justify; }
+    .conditions-list { list-style: none; padding: 0; margin: 0; }
+    .conditions-list > li { margin-bottom: 10px; text-align: justify; }
+    .conditions-list > li .cond-title { font-weight: bold; }
+    .bank-sig td { width: 50%; padding: 0; }
+    .applicant-sig { margin-bottom: 20px; }
+    .witness-table td { padding: 3px 6px 3px 0; }
+   body { margin: 0 !important; padding: 0 !important; }
+p, div, table {
+  margin-top: 0;
+}
+
+.signature-block { margin-top: 5mm; page-break-inside: avoid; }
+p {
+  break-inside: avoid;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+ 
+}
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.bank-sig,
+.witness-table,
+.applicant-sig {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+* {
+  box-sizing: border-box;
+}
+#reference-footer {
+  position: running(referenceFooter);
+  font-size: 9pt;
+}
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+
+.cond-para {
+    margin: 0;
+    padding-left: 1em;
+}
+.cond-para1 {
+    margin: 0;
+    padding-left: 1.5em;
+}
+  </style>
+</head>
+<body>
+  <div>
+
+<table style="width:100%; border-collapse:collapse;">
+  <tr>
+    <td style="text-align:left; padding:0;">Date: &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+    <td style="text-align:right; padding:0;">Private & Confidential</td>
+  </tr>
+</table>
+  <br>
+<div id="reference-footer">{{referenceNumber}}</div>
+
+  <p><strong>{{fullName1}}</strong></p>
+  <p>{{address1}}</p>
+
+  <!-- #coApplicant -->
+  <br>
+  <p>and</p>
+  <br>
+  <p><strong>{{fullNameX}}</strong></p>
+  <p>{{addressX}}</p>
+  <!-- /coApplicant -->
+
+  <br>
+  <p>Dear Sir/Madam,</p>
+
+  <div class="subject" style="font-size: 12pt;"><u> <strong>LOAN FACILITY OF Rs. {{approvedLoanAmount}} </strong> </u></div>
+
+  <div class="body-text">
+    We are pleased to inform you that we have approved your application for a loan of Rs. <strong>{{approvedLoanAmount}}</strong> subject to the terms and conditions stipulated herein and the Bank's general terms and conditions.
+  </div>
+
+  <div class="section-heading">PARTICULARS OF FACILITY</div>
+  <table>
+    <tr>
+      <td class="col-num">1.</td>
+      <td class="col-label">FACILITY TYPE</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">Retail</td>
+    </tr>
+    <tr>
+      <td class="col-num">2.</td>
+      <td class="col-label">LIMIT / AMOUNT</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">Rs. {{approvedLoanAmount}} (Rupees {{approvedLoanAmountInWords}} Only)</td>
+    </tr>
+    <tr>
+      <td class="col-num">3.</td>
+      <td class="col-label">PURPOSE</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">{{purpose}}</td>
+    </tr>
+    <tr>
+      <td class="col-num">4.</td>
+      <td class="col-label">RATE OF INTEREST</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">{{interestRate}}% per annum &#x2014; Fixed</td>
+    </tr>
+  </table><br>
+
+  <div style="text-align: justify; font-size: 10pt; font-family: 'Times New Roman', Times, serif;">
+  If repayments are delayed an overdue interest rate of {{penaltyRate}}% per annum (or such other rate as may be prescribed by the regulator from time to time) will be levied monthly on the amount in arrears, for the overdue period in addition to the normal interest charges payable on the respective obligation without any prior intimation to the borrower, until settlement of the facility in full.</div>
+ 
+  <br>
+  <table >
+    <tr>
+      <td class="col-num">5.</td>
+      <td class="col-label">REPAYMENT</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">To be repaid over a period of <strong>{{repaymentPeriodInMonths}}</strong> months in <strong>{{repaymentPeriodInMonths}}</strong> equated Monthly Installments of Rs. <strong>{{installmentInFigures}}</strong> inclusive of interest as per the current rate herein.</td>
+    </tr>
+    </table>
+    <table >
+    <tr >
+      <td class="col-num">6.</td>
+      <td class="col-label">COLLATERAL</td>
+      <td class="col-colon">:</td>
+      <td class="col-value">
+        <!-- Joint and several guarantee of -->
+        <!-- <strong>{{guarantorName}}</strong>, {{guarantorNIC}}
+        <br>On Demand Promissory Note
+        <br>If unsecured, On Demand Promissory Note -->
+        {{guarantordetails}}
+      </td>
+    </tr>
+  </table>
+
+  <div class="section-heading">SPECIAL CONDITIONS</div>
+  <div class="body-text">{{additionalTerms}}</div>
+
+  <div class="section-heading">GENERAL CONDITIONS</div>
+
+  <ol class="conditions-list">
+    <li><span class="cond-title">1. INTEREST / COMMISSION</span> <p class="cond-para"> The Bank reserves the right to review the facility(ies) from time to time, based on changes in the market conditions where in the opinion of the bank such reviews/changes are warranted and to withdraw/cancel or recall such facility(ies) or to vary the terms and conditions relating thereto including but not limited to the rate of interest and commissions.</p></li> 
+    <li><span class="cond-title">2. REPAYMENT</span><p class="cond-para">Notwithstanding the above repayment terms, all bank advances are repayable on demand and the bank reserves the right to demand repayment whenever deemed necessary.</p></li>
+    <li><span class="cond-title">3. EVENT OF DEFAULT</span><p class="cond-para">Non compliance by you with any of the terms herein shall cause an event of default under the facilities covered by this letter. In such case, the bank reserves its right to: <br> a) Cancellation and/or withdrawal of the aforementioned facility. <br>b) Rate of interest according to the Interest Rate clause which is under "Particulars of Facility" &amp; clause No. 4 below will be applicable, which shall be automatically applied from the date of default with or without notice being given to you.</p></li>
+    <li><span class="cond-title">4. GRACE PERIOD</span><p class="cond-para">Loan granted with a grace period will attract interest from the date of disbursement irrespective of the grace period and the interest payable on amount disbursed should be serviced monthly during the grace period. Monthly installment together with interest should be paid on the due date every month after the grace period.</p></li>
+    <li><span class="cond-title">5. DISBURSEMENT OF FACILITIES</span><p class="cond-para">The facility will be disbursed to a savings account no. {{savingsAccountNo}} maintain at the bank by you. In the event of a takeover of an existing facility from an institution payment will be made directly to such institution. Disbursement of all approved facilities would be subject to the terms and conditions stated in this letter of offer and completion of all security documentation.</p></li>
+    <li><span class="cond-title">6. CONDITIONS OF SECURITY</span><p class="cond-para">All the assets mortgaged/to be mortgaged to the bank should be preserved and maintained in a good state of repair and safe storage condition. Any material alteration in the condition of value should be notified to the bank. The bank reserves the right to inspect the movable/immovable property and obtain a valuation at any given time without a prior consent of the owner.</p></li>
+    <li><span class="cond-title">7. INSPECTION / VALUATION</span><p class="cond-para">The bank will have full authority and right to inspect any security obtained from you at any time for which purpose you should hereby agree to extend all co- operation to the Bank officials, authorized agents and valuars by way of ready access to such security locations and records. All chargers connected with inspections will be debited to your account under advise to you.  
+<br><br>
+All security obtained by the bank may need to be valued by professionally qualified valuars attached to the Bank’s panel of valuars for regulatory compliance as per Central Bank of Sri Lanka guidelines. The cost of all such valuations will be debited to your account under advice to you.  </li>
+    <li><span class="cond-title">8. GOVT LEVIES AND TAXES</span><p class="cond-para">All Gov. levies and taxes payable on credit facilities from time to time may be debited to your account when they become due, under advice to you.</p></li>
+    <li><span class="cond-title">9. BANK CHARGES</span><p class="cond-para">Apart from the above – mentioned interest and commission rates, the bank charges applicable to facilities and ancillary services provided in the normal course of banking business will also be debited to your account.</p></li>
+    <li><span class="cond-title">10. UTILIZATION OF FACILITIES</span><p class="cond-para1">The facility at all times must be utilized only for the approved purpose. In the event of non-compliance of this requirement, the bank reserves the right to recall/cancel all facilities without prior notification.</p></li>
+    <li><span class="cond-title">11. JOINT ACCOUNTS</span><p class="cond-para1">In the event of a Customer Account being a Joint Account, holders shall be jointly and severally liable for any loan or other credit facilities or accommodation which shall be granted on any account together with all interest, commission and other banking charges and expenses.</p></li>
+    <li><span class="cond-title">12. GOVERNMENT / CENTRAL BANK OF SRI LANKA REGULATIONS</span><p class="cond-para1">The offer is subject to you obtaining requisites approvals / adherence to the rules and regulations (if any) of the government of Sri Lanka or any other authority.</p></li>
+    <li><span class="cond-title">13. STATUTORY LIABILITIES / DUE</span><p class="cond-para1">The borrower should pay regularly on time all statutory liabilities / dues and rates to the Department of Inland Revenue and other government institutions. you may be periodically called upon to produce receipts of such payment by the bank.</p></li>
+  </ol>
+
+ 
+ <div class="body-text" style="margin-top:16px;">The bank retains the right to cancel / reduce the facilities, if the conduct of such facilities are considered to be unsatisfactory or if you fail to adhere to any of the undertaking or special / general conditions imposed by the bank. </div>
+  <div class="body-text" style="margin-top:16px;">In order to record your acceptance of the terms and conditions, please place your signature and the return same to us confirming acceptance of the facility offered within 14 days of this letter.</div>
+  <div class="body-text">We thank you for the business you direct to us and assuring you our best services at all times.</div>
+  <div class="body-text">Thanking you,<br>Yours faithfully,</div>
+
+  <table class="bank-sig" style="margin-top:20px;">
+    <tr>
+      <td>
+        <p>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+        <p><strong>Branch Manager</strong></p><br>
+        <p>Name: &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p><br>
+        <p><strong>{{branchName}} BRANCH</strong></p>
+      </td>
+      <td>
+        <p>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+        <p><strong>Credit Officer</strong></p><br>
+        <p>Name: &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+      </td>
+    </tr>
+  </table>
+
+
+
+<div style="margin-top:24px; border-top: 0px solid #000; padding-top:12px;">
+    <p>I/We do hereby accept the above facility/facilities on the terms and conditions mentioned above.</p>
+</div>
+    <br>
+    <!-- #applicantAcceptance -->
+    <div class="applicant-sig">
+      <p>{{acceptanceIndex}}. Signature: &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+      <p>&nbsp;&nbsp;&nbsp;Name: {{acceptanceName}}</p>
+      <p>&nbsp;&nbsp;&nbsp;Date: &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+      <p>&nbsp;&nbsp;&nbsp;Sign at: &#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</p>
+    </div>
+    <!-- /applicantAcceptance -->
+
+    <p><strong>Witness</strong></p>
+    <table class="witness-table">
+      <tr>
+        <td style="width:5%;">1.</td>
+        <td>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+        <td>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+        <td>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+      </tr>
+      <tr>
+        <td>2.</td>
+        <td>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+        <td>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+        <td>&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;&#x2026;</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td><em>Name</em></td>
+        <td><em>EPF No.</em></td>
+        <td><em>Signature</em></td>
+      </tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

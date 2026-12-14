@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Guarantee Bond - SANASA Development Bank PLC</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 10mm 10mm 10mm;
+
+      @bottom-right {
+        content: "Page " counter(page);
+        font-size: 10pt;
+        font-family: "Times New Roman", serif;
+      }
+
+      @bottom-left {
+        content: element(referenceFooter);
+        font-size: 10pt;
+        font-family: "Times New Roman", serif;
+      }
+    }
+
+    #reference-footer {
+      position: running(referenceFooter);
+      font-size: 10pt;
+    }
+
+    body {
+      font-family: "Times New Roman", serif;
+      font-size: 10pt;
+      margin: 20px;
+      line-height: 1.4;
+      color: #000;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 12pt;
+      margin-bottom: 6px;
+    }
+
+    .to-line {
+      margin-bottom: 16px;
+    }
+
+    /* Real tables for numbering (works in all PDF engines) */
+    table.cl {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+
+    table.cl.inner {
+      margin-bottom: 0;
+    }
+
+    table.cl td {
+      vertical-align: top;
+      padding: 0;
+      text-align: justify;
+    }
+
+    table.cl td.n1 {
+      width: 28px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.cl td.n2 {
+      width: 32px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.cl td.n3 {
+      width: 24px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.cl td.pad {
+      width: 20px;
+    }
+
+    table.cl tr.s>td {
+      padding-top: 6px;
+    }
+
+    table.cl tr.s2>td {
+      padding-top: 4px;
+    }
+
+    .blank-line {
+      display: block;
+      text-align: justify;
+      word-break: break-all;
+    }
+
+    /* Guarantor repeat block */
+    .guarantor-block {
+      margin: 12px 0;
+      text-align: justify;
+    }
+
+      .signature-section {
+    width: 30%;
+    margin-right: auto; /* keeps it on the left */
+    text-align: left;
+  }
+  .signature-block p {
+    margin: 0 0 8px 0;
+  }
+
+    .guarantor-block p {
+      margin: 2px 0;
+    }
+
+    .guarantor-name-line {
+      margin-left: 0;
+    }
+
+    .guarantor-address-line {
+      margin-left: 30px;
+    }
+
+    /* Signature section */
+    .signature-section {
+      margin-top: 30px;
+    }
+
+    .signature-block {
+      margin-bottom: 30px;
+    }
+
+    .signature-name {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .date-line {
+      margin-top: 20px;
+    }
+
+    /* Clause 2: note sits under the clause number, text wraps back to the normal column */
+    table.cl td.span-body {
+      padding-left: 28px;
+      /* same as .n1 width, so wrapped lines align with the clause text */
+    }
+
+    .margin-note {
+      float: left;
+      width: 60px;
+      margin-left: -40px;
+      /* pulls the note back under the "2." */
+      margin-right: 8px;
+      /* gap between note and text */
+      font-size: 8pt;
+      font-weight: bold;
+      text-align: left;
+      line-height: 14pt;
+      /* body: 10pt x 1.4 */
+      height: 56pt;
+      /* 4 lines x 14pt, so text returns after line 4 */
+    }
+  
+  </style>
+</head>
+
+<body>
+  <div id="reference-footer">{{referenceNumber}}</div>
+
+  <div class="section-title"><strong>GUARANTEE</strong></div>
+
+  <div class="to-line">
+    TO; &nbsp;&nbsp;<strong>THE SANASA DEVELOPMENT BANK PLC</strong>
+  </div>
+
+  <!-- Clause 1 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">1. </td>
+      <td colspan="2">
+        For the purpose of this guarantee, it is hereby agreed that :-
+      </td>
+    </tr>
+    <tr class="s">
+      <td class="n1"></td>
+      <td class="n2">(i)</td>
+      <td>
+        The term "the debtor" shall mean {{applicantsNameall}} <br> <br>
+      </td>
+    </tr>
+    <tr class="s">
+      <td class="n1"></td>
+      <td class="n2">(ii)</td>
+      <td>
+        If it shall so happen that the name of the debtor inserted in sub-clause (i) Shall be that of a firm or of
+        limited company or other corporation or of a society or of any committee or association or other unincorporated
+        body, any of the provisions of this guarantee which shall be primarily and literally applicable to the case of a
+        single and individual debtor only shall be construed and take effect so as to give the Bank hereunder a
+        guarantee, for the moneys herein mentioned owing by such firm and every member there of or by such limited
+        company or corporation or by such society or committee or association or other unincorporated body, identical or
+        analogous as may be with or to that which would have been given for the money owing by a single individual if
+        the debtor had been a single individual.<br> <br>
+      </td>
+    </tr>
+    <tr class="s">
+      <td class="n1"></td>
+      <td class="n2">(iii)</td>
+      <td>
+        If it shall so happen that the name of the debtor inserted in sub-clause (i) Shall be that of a firm, this
+        guarantee shall be deemed to be a continuing guarantee for all moneys herein mentioned owing by the firm whether
+        under its present or any other name or by the persons or person carrying on business in the name of or in
+        succession to the firm or by any one or more of such persons, although by death retirement of admission of
+        partners or other causes the constitution of the firm may have been in part or wholly varied, and this guarantee
+        shall extend to all money herein mentioned owing by any company one of whose principal objects is to take over
+        the business of the firm however named or constituted.<br> <br>
+      </td>
+    </tr>
+    <tr class="s">
+      <td class="n1"></td>
+      <td class="n2">(iv)</td>
+      <td>
+        If it shall so happen that the name of the debtor inserted in sub-clause (i) Shall be that of a limited company
+        or other corporation, this guarantee shall be deemed to be a continuing guarantee for all moneys herein
+        mentioned owing by the company or other corporation notwithstanding any change in its name, style, or
+        constitution whether upon or by absorption amalgamation, re-construction or otherwise and this guarantee shall
+        extend to all moneys herein mentioned owing by any company, corporation or concern resulting from such
+        change.<br> <br>If it shall so happen that the name of the debtor inserted in sub-clause (i) Shall be that of a
+        society or committee or association or other unincorporated body, this guarantee shall be deemed to be a
+        continuing guarantee for all moneys herein mentioned owing by the society, committee, association or
+        unincorporated body notwithstanding any change in its name, style or constitution or in the constitution of its
+        members and this guarantee shall extend to all moneys herein mentioned owing by any society, committee,
+        association or unincorporated body resulting from such change.<br> <br>
+      </td>
+    </tr>
+    <tr class="s">
+      <td class="n1"></td>
+      <td class="n2">(v)</td>
+      <td>
+        If it shall, so happen that the name of the debtor inserted in sub-clause (i) Shall be that of a limited company
+        or other corporation or a society or committee or association or other incorporated body any reference in this
+        guarantee to insolvency shall be deemed to be a reference to winding-up or other analogous proceeding.<br> <br>
+      </td>
+    </tr>
+    <tr class="s">
+      <td class="n1"></td>
+      <td class="n2">(vi)</td>
+      <td>
+        <table class="cl inner">
+          <tr class="s2">
+            <td class="pad"></td>
+            <td class="n3">(a)</td>
+            <td>The term "the Bank" shall mean the SANASA DEVELOPMENT BANK PLC a Banking Company duly incorporated in
+              the said Republic of Sri Lanka under the Companies Act No. 7 of 2007 and having its registered office at
+              No.12, Edmonton Road, Kirulapone, Colombo 06, its successors and assigns. </td>
+          </tr>
+          <tr class="s2">
+            <td class="pad"></td>
+            <td class="n3">(b)</td>
+            <td>The word "person" shall, where the context so requires or admits, include a firm, company or
+              corporation.</td>
+          </tr>
+          <tr class="s2">
+            <td class="pad"></td>
+            <td class="n3">(c)</td>
+            <td>The singular shall include the plural and vice versa.</td>
+          </tr>
+          <tr class="s2">
+            <td class="pad"></td>
+            <td class="n3">(d)</td>
+            <td>The expression "this Guarantee" shall be construed as including each separate or independent stipulation
+              or agreement herein contained. <br> <br></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr class="s">
+      <td class="n1"></td>
+      <td class="n2">(vii)</td>
+      <td>
+        The term "Moneys herein mentioned" shall mean all and every the sums and sum of money (if any) which may now be
+        and which shall at any time and from time to time become due or owing and remain unpaid to the Bank anywhere by
+        the debtor, whether solely, or jointly or jointly and severely with any other person, firm, company corporation,
+        society or unincorporated body, whether upon loan account or by way of advances or whether upon notes or bills
+        discounted or paid or credits made or opened to or by or for the accommodation or at the request of the debtor,
+        or upon any transaction of any kind whatsoever between the debtor and the Bank including every renewal or
+        extension of any of the foregoing kind of transaction, whether any such renewal or extension be made or effected
+        with or without my/our consent or notice to me/us, TOGETHER with all interest discounts, banker's charges and
+        expenses of every description, in accordance with Bank's usual course of business, and all legal and other
+        costs, charges and expenses (whether taxable or not) occasioned by or incidental to this or any other security
+        held by or offered to the Bank as security for the same indebtedness or by or to the enforcement or any such
+        security. <br> <br>
+      </td>
+    </tr>
+    <tr class="s">
+      <td class="n1"></td>
+      <td class="n2">(viii)</td>
+      <td>
+        Any money herein mentioned shall be deemed to be owing notwithstanding any incapacity of or limitation upon the
+        debtor or any person acting or purporting to act on behalf of in the name of the debtor with respect to
+        borrowing or of or upon the bank or any person acting or purporting to act behalf of in the name of the Bank
+        with respect to lending, or any defect or insufficiency in the borrowing powers of the debtor or any such person
+        aforesaid or in the lending powers of the Bank or any such person aforesaid, or in the exercise thereof
+        respectively, which might be a defense as between the debtor and the Bank. This guarantee shall extend to and
+        include all moneys herein mentioned lent, paid disbursed or advanced by the Bank in any way for or on account of
+        or apparently for the purposes of the debtor, or arising from any arrangements whatsoever made with or
+        pur-porting to be made on behalf of the debtor, at the request of or by honoring cheques, draft bills or notes of
+        or signed by or by the carrying out the requests or directions of the debtor or any person being or appearing to
+        be or acting or purporting to act as partner, director, manager, officer or office bearer (as the case may be)
+        of the debtor or person authorized by the debtor notwithstanding any defect or irregularity in his appointment
+        and notwithstanding any want of authority on the part of such partner, director, manager, Officer, Office bearer
+        or person to bind or to act on behalf of in the name of debtor. Nor shall this guarantee be or become in any way
+        prejudiced affected or unenforceable, either wholly or in part by reason of any fact, matter or circumstance
+        concerning the debtor or any other person or concerning the account or conduct or any transaction of or with the
+        debtor or any other person, whether such fact, matter or circumstance be known to or at any time come to the
+        knowledge of the Bank or not, and whether or not the same be disclosed by the Bank to me/us or any of us. <br> <br>
+      </td>
+    </tr>
+    <tr class="s">
+      <td class="n1"></td>
+      <td class="n2">(ix)</td>
+      <td>
+        If this guarantee shall be given by more than one person, the liability of such persons and all convents on
+        their part herein contained shall in all respects be and be deemed to be joint and several/ and separate and
+        every agreement obligation and understanding on their part and every right power of privilege derived hereunder
+        by the Bank shall be construed accordingly. <br> <br>
+      </td>
+    </tr>
+  </table>
+
+<!-- Clause 2 -->
+
+<table class="cl">
+  <!-- Row 1: number + intro + guarantors -->
+  <tr>
+    <td class="n1">2.</td>
+    <td>
+      IN CONSIDERATION of the Bank at my/our request agreeing not to require immediate payment of such of the moneys
+      herein mentioned as may be now due and or in consideration of any moneys herein mentioned which the Bank may
+      hereafter advance or pay or which may hereafter become due. I/We the undersigned.
+
+      <!-- #guarantor -->
+      <div class="guarantor-block">
+       <p>{{guarantorNameOfAddress}}</p>
+       <p style="margin:0 0 12px 25px;">{{guarantorAddressLine}}</p>
+      </div>
+      <!-- /guarantor -->
+    </td>
+  </tr>
+
+  <!-- Row 2: operative paragraph with the note under the number -->
+  <tr>
+    <td class="span-body" colspan="2">
+      <div class="margin-note">
+        Instructions<br>*state the<br>amount<br>of advance
+      </div>
+      hereby agree to pay to the Bank in <strong>*{{branch}} Branch</strong> or at such other place as the Bank may from time
+      to time direct the moneys herein mentioned 14 days after demand in writing is made to me/us PROVIDED ALWAYS that
+      the total liability ultimately enforceable against me/us under this guarantee shall not exceed the sum of 
+      <strong>Rs.*{{loanAmountInFigure}}</strong> ( <strong> Rupees {{loanAmountInWords}}</strong>) together with all
+      interest thereon and such further sums by way of bankers charges and expenses as shall accrue all in accordance
+      with the Bank's usual course of business and also all legal costs, charges and expenses incurred by the Bank. A
+      demand in writing shall be deemed to have been duly given to me/us or my/our respective legal personal
+      representatives by sending the same by post addressed to me/us at the address/es herein written or at my/our
+      last known address/es and shall be effectual notwithstanding any change of residence or death and such demand
+      shall be deemed to be received by me/us or my/our legal personal representatives twenty four hour after the
+      posting thereof and in proving such service it shall be sufficient to prove that the letter/s containing the
+      demand was/were properly addressed and put into a Post Office.
+    </td>
+  </tr>
+</table>
+
+
+  <!-- Clause 3 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">3. </td>
+      <td>
+        This guarantee shall not be considered as satisfied by any intermediate payment of satisfaction of the whole or
+        any part the moneys herein mentioned but shall be a continuing security and shall extend to cover any sum of
+        money which shall for the time being and from time to time constitute the ultimate balance due by the debtor to
+        the Bank in respect of the moneys herein mentioned, up to the limit aforesaid.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 4 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">4. </td>
+      <td>
+        This guarantee shall be a binding and continuing security and shall remain in force and binding on me and my
+        executors and administrators and my legal representative unless and until such time as the purpose of this
+        Guarantee shall cease or a substitute guarantee acceptable to the Bank and provided to the Bank in place of this
+        Guarantee.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 5 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">5. </td>
+      <td>
+        In the event of this guarantee ceasing from any cause whatsoever to be binding on me or my executors or
+        administrators or my legal representatives (or as the case may be on us and each or any of us and the executors
+        of administrators of the legal representatives of us and each of any of us), the Bank shall be at liberty
+        without thereby affecting its rights hereunder to open a fresh account or to continue any then existing account
+        with the debtor and no moneys paid from time to time into any such account by or on behalf of the debtor and
+        subsequently drawn out by the debtor shall on settlement of any claim in respect of this guarantee be
+        appropriated towards or have the effect of payment of any part of the moneys herein mentioned due from the
+        debtor at the time of this guarantee ceasing to be so binding or of the interest thereon, unless the person
+        paying such moneys shall at the time in writing direct the Bank specially to appropriate the same to that
+        purpose.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 6 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">6.</td>
+      <td class="n2">(i)</td>
+      <td>
+        I/We and each of us hereby agree that any statement, extract writing of other document showing the moneys herein
+        mentioned owing by the debtor to the BANK and made out of the books or documents of the BANK and signed and
+        certified by the General Manager or the Accountant of the BANK or by any other person who may be specially
+        appointed for that purpose by the BANK or by the General Manager thereof shall be and shall be deemed sufficient
+        at law and conclusive proof against me/my executors or administrators or my legal representatives (or as the
+        case may be against us and executors of administration or legal representatives of us and of each of us) of the
+        contents thereof without any other documents or vouchers to support the same and the same shall further be
+        deemed to be conclusive proof against me/us and each of us of the fact that the amounts set out therein are due
+        by the debtor to the BANK.
+      </td>
+    </tr>
+    <tr class="s">
+      <td class="n1"></td>
+      <td class="n2">(ii)</td>
+      <td>
+        Any admission or acknowledgement in writing, by the debtor or by any person being or appearing to be or acting
+        or purporting to act as partner, director, manager, officer or office-bearer (as the case may be) of the debtor
+        or by a person expressly of impliedly authorized by the debtor, of the amount of the moneys herein mentioned
+        owing by the debtor to the Bank and any judgment recovered by the Bank against the debtor in respect thereof
+        shall be binding and conclusive on and against me, my executors or administrators or my legal representatives
+        (or as the case may be on and against us and each of us and the executors of administrators of the legal
+        representatives of us and of each of us) in all courts of law and elsewhere.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 7 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">7. </td>
+      <td>
+        The Bank is at liberty (without the consent of or notice to me/us or any of us or the executors, administrators
+        or legal representatives of me/us or any of us) without thereby affecting its right hereunder, at any time and
+        from time to time, to renew or extend any obligation liability of transaction of any kind of or with the debtor,
+        to substitute in place thereof any new of alternative obligation, liability, or transaction to add, to very or
+        alter the
+
+        terms and conditions thereof or of any new or alternative obligation, liability, transaction respectively, to
+        determine or vary any credit to the debtor, to vary exchange abstain from perfecting or release, in whole or in
+        part any guarantee or security received taken or held or to be received taken or held by the Bank from or on
+        behalf or on account of the debtor or me/us or any of us or any other person, in respect of the moneys herein
+        mentioned or any part hereof to renew bills of promissory notes in any manner, and to compound With give time
+        for payment or other indulgences to accept compositions form and make any other arrangements with the debtor or
+        me or my aforewritten (or as the case may be us or any or either of us or the aforewritten of us or any either
+        of us) or any person liable for the moneys herein mentioned of liable on any bill, note, guarantee or security
+        received take or held or to be received taken or held the Bank.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 8 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">8. </td>
+      <td>
+        Any dividend, composition and payment the Bank may receive from the debtor or me/us or any of us or from any
+        other person of from the estates of the debtor of me/us or any of us or of any other person, whether in or
+        consequence of liquidation, bankruptcy, liquidation by arrangement of composition with creditors of otherwise
+        how so ever shall be taken and applied as payments in gross, without any right on the part of me or my
+        aforewritten (or as the case may be us or any or either of us or the aforewritten of us or any or either of us)
+        to stand in the place of the Bank in respect of or to claim the benefit of any such dividend, composition or
+        payment of any security held by the Bank until the Bank shall have received the full amount of all the moneys
+        herein mentioned, and shall not prejudice the bank's right to recover from me or my aforewritten (or as the case
+        may be us and each us and the aforewritten of us and each of us), to the full extent of this guarantee.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 9 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">9. </td>
+      <td>
+        Although my/our ultimate liability hereunder cannot exceed the limit herein before mentioned, yet this present
+        guarantee shall be construed and take effect as a guarantee of the whole and every part of the moneys herein
+        mentioned and accordingly I am/we and each of us are not and is not to be entitled as against the Bank to any
+        right or proof in the insolvency of the debtor or other right of a surety discharging his liability in respect
+        of the principal debt, unless and until the whole of the moneys herein mentioned including interest and charges
+        as aforesaid shall have first been completely discharged and satisfied. And further, for the purpose of enabling
+        the Bank to sue the debtor or prove against the estate of the debtor of any other person, the Bank may at any
+        time and from time to time place and keep for such time as they may think prudent any moneys received recovered
+        or realised hereunder to and at a separate or suspense account to the credit either of me/us or any of us or
+        such other person or transaction if any as they shall think fit, without any intermediate obligation on the part
+        of the Bank to apply the same or any part thereof in or towards the discharge of the moneys herein mentioned or
+        any intermediate right on my/our part to sue the debtor of prove against his estate in competition with or so as
+        to diminish any dividend or other advantage that would or might come to the Bank or treat the liability of the
+        debtors as diminished.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 10 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">10. </td>
+      <td>
+        No assurance of security given to the Bank which may be avoided, and no payment made to the Bank which may be
+        recoverable, under any law for the time being in force relating to the bankruptcy or insolvency limited
+        liability companies, and no release settlement or discharge which may have been given or made on the faith of
+        any such assurance, security or payment shall prejudice of effect the Bank's right for recovery from me / us and
+        each of us to the full extend on this guarantee.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 11 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">11. </td>
+      <td>
+        I/We and each of us have not/has not taken in respect of the liability hereby undertaken by me/us and each of
+        us, and I/we and each of us will not take from the debtor, either directly or indirectly without the concept of
+        the Bank, any sum of money or promissory note, bill of exchange, mortgage, charge or other security, whether
+        merely personal or involving a charge on any property whatsoever of the debtor, whereby I/We or any of us or any
+        person claiming through me/us or any of us by endorsement, assignment or otherwise would or might on the
+        bankruptcy or insolvency of the debtor and to the prejudice of the Bank increase the proof in such bankruptcy or
+        insolvency or diminish the property distributable amongst the creditors of the debtor. And as regards any such
+        security as aforesaid which I/We or any of us may have taken or may take with such consent as aforesaid the same
+        shall be a security to the Bank for the fulfillment of my/our and each of our obligations hereunder and shall be
+        forthwith deposited with the Bank for the purpose by me or such of us who may have taken or may take the same.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 12 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">12. </td>
+      <td>
+        The Liability of me/us and each of us hereunder shall not affected by any failure on the part of the Bank to
+        take any security or by any invalidity or insufficiency of any security taken, or by any existing or further
+        agreement by the Bank as to the application of any advances made or to be made to the debtor, or in the event of
+        this guarantee proving not to be binding on me/us or any of us for any reason whatsoever.
+        <br><br>
+        And this guarantee shall be in addition to and shall not in any way be prejudiced or affected by any collateral
+        or other security now or hereafter held by the Bank for all or any part of the money herein mentioned, nor shall
+        such collateral or other security or any lien to which the Bank may be otherwise entitled or the liability of
+        any person not party hereto for all any part of the moneys herein mentioned by anywise prejudiced or affected by
+        this present guarantee.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 13 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">13. </td>
+      <td>
+        The Bank shall so long as any moneys remain owing hereunder have a lien therefore on all stocks-shares,
+        securities and all movable property belonging to me/us (or as the case may be, to each of us) from time to time
+        held by the Bank whether for safe custody or otherwise, and on all moneys now or hereafter standing to the
+        credit of me/us (or as the case may be of each of us) with the Bank whether on any current or other account.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 14 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">14. </td>
+      <td>
+        In addition to any general lien or similar right which the Bank as bankers may be entitled to by law, the Bank
+        may at any time and without notice to me/us combine or consolidate all or any of my/our accounts with and my/our
+        liabilities to the Bank and set off or transfer any sum or sums standing to the credit of any one or more of
+        such accounts in or towards satisfaction of the moneys herein mentioned regardless of the fact that as a result
+        or consequence thereof any cheques or orders for payment of money drawn by me/us upon the Bank may be returned
+        or dishonoured by the Bank for want of sufficient funds.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 15 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">15. </td>
+      <td>
+        I/We hereby declare that there are no legal or arbitration proceedings so far as is known or ought to be or
+        deemed to be known by me/us and each or any of us threatened or likely before any Court, Arbitrator for Tribunal
+        or judicial or quasi-judicial body or officer or person in Sri Lanka or outside which would materially and
+        adversely affect my/our financial condition business or operations.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 16 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">16. </td>
+      <td>
+        Each of the provisions of this document is severable and distinct from the others and if at any time one or more
+        of such provisions is or becomes invalid, illegal or unenforceable, the validity, legality and enforceability of
+        the remaining provisions hereof shall not in any way be affected or impaired thereby.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 17 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">17.</td>
+      <td>
+        I/We and each of us specially agree that the Bank shall be at liberty, either in one action to sue the debtor
+        and me/us and each or any of us jointly and severally, or to proceed in the first instance against me/us and
+        each or any of us only, and further that I/we and each of us hereby renounce the right to claim that the debtors
+        should be excused to proceed against by action in the first instance, and (where this guarantee is given by more
+        than one person) the right to claim that the Bank should divide its claim against us and bring action against
+        us, each for his portion pro rata, and the right to claim in any action brought against all of us that the Bank
+        should only recover from each of us a pro rata share of the amount claimed in that action, and all other rights
+        and benefits to which sureties are or may be by the law entitled IT BEING AGREED that I/we and each of us an/are
+        and is liable in all respects hereunder as principal debtor/principal debtors jointly and severally, to the
+        extent afore mentioned, including the liability to be sued before recourse is had against the debtor.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 18 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">18. </td>
+      <td>
+        The Bank shall be entitled to retain this Guarantee and any security held from me/our or any of our liability
+        hereunder after as well as before, the payment, discharge or satisfaction of all moneys herein mentioned whether
+        present actual and future and contingent for such period as the Bank may in its absolute discretion determine.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 19 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">19. </td>
+      <td>
+        As separate and independent stipulations I/We and each of us hereby jointly and severally or separately agree
+        undertake that the moneys herein mentioned or such part thereof which may not be recoverable from me /us or any
+        of us on the footing of the instrument above written whether by reason of any disability or incapacity on or of
+        the debtor or any other fact or circumstance and whether known to the Bank or not shall nevertheless be
+        recoverable from me / us and each of us jointly-and severally or separately as sole or principal debtors or
+        debtor respect thereof and shall be payable by me /us and each of us jointly and severally or separately to the
+        Bank at Colombo, 14 days after demand.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 20 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">20. </td>
+      <td>
+        I/We and each of us hereby agree that so long as the moneys herein mentioned or any part thereof owing by the
+        debtor to the Bank or has not already been paid to the Bank by the debtor or by me/us the liability of me/us to
+        pay the same shall subsist and the moneys herein mentioned shall be recoverable from me/us and be the liability
+        of me/us and each of us jointly and severally or separately notwithstanding anything to the contrary herein or
+        in any rule of law or equity or the Prescription Ordinance or in any other statute contained and I/we hereby
+        further agree that I/we or any of us shall not plead the Prescription Ordinance or any of its provisions or any
+        rule of law as a bar to the Bank suing me/us or any of us for the recovery of the money herein mentioned or any
+        part thereof.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 21 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">21. </td>
+      <td>
+        This guarantee shall be in addition to and not in substitution for any other guarantee for the debtor given by
+        me/us to the Bank.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Clause 22 -->
+  <table class="cl">
+    <tr>
+      <td class="n1">22. </td>
+      <td>
+        The paper upon which this guarantee is printed is, and at all times shall remain the property of the Bank.
+      </td>
+    </tr>
+  </table>
+
+  <!-- Signature Section -->
+<div class="signature-section">
+
+  <!-- #guarantorSignature -->
+ <div class="signature-block" style="font-size:10pt; line-height:1.5;">
+  <p style="margin:0;"><strong>{{guarantorName}}</strong></p>
+  <p style="margin:0;">Signed by the above named</p>
+  <p style="margin:0; white-space:nowrap;">
+    at <span style="display:inline-block; width:280px; border-bottom:1px dotted #000;"></span>
+  </p>
+  <p style="margin:0; white-space:nowrap;">
+    This <span style="display:inline-block; width:225px; border-bottom:1px dotted #000;"></span> day of
+  </p>
+  <p style="margin:0; white-space:nowrap;">
+    <span style="display:inline-block; width:290px; border-bottom:1px dotted #000;"></span>
+  </p>
+  <p style="margin:0; white-space:nowrap;">
+    20<span style="display:inline-block; width:180px; border-bottom:1px dotted #000;"></span> in the presence of
+  </p>
+  <p style="margin:0; white-space:nowrap;">
+    Witness:<br>
+    1 <span style="display:inline-block; width:280px; border-bottom:1px dotted #000;"></span>
+    <br>
+    2 <span style="display:inline-block; width: 280px;; border-bottom:1px dotted #000;"></span>
+  </p>
+</div>
+  <!-- /guarantorSignature -->
+
+</div>
+
+</body>
+
+</html>
