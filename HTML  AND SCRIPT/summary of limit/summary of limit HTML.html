@@ -256,7 +256,8 @@
 
   <!-- Section 3: Collateral Details -->
   <p class="section-title">3. Collateral Details for Proposed Facility</p>
-    <!--#row_colSection-->
+  {{isCollateralAvailable}}
+    <!--#row_collateralSection-->
   <table>
     <tr>
       <th>Collateral Type</th>
@@ -275,13 +276,15 @@
     </tr>
     <!-- /collateralDetails -->
   </table>
-    <!--/row_colSection-->
+    <!--/row_collateralSection-->
 </br>
-  {{isCollateralAvailable}}
+  
 
   
   <!-- Section 4: Details of Guarantor -->
   <p class="section-title">4. Details of Guarantor</p>
+
+  {{isGuratntorAvailable}}
   <!-- #guarantorTable -->
    <!--#row_guarantorSection-->
   <table>
@@ -366,12 +369,12 @@
   </table>
    <!--/row_guarantorSection-->
 </br>
- {{isGuratntorAvailable}}
   <!-- /guarantorTable -->
   
 
   <!-- Section 5: Special Conditions -->
   <p class="section-title">5. Special Conditions</p>
+  {{isSpecialConditionsAvailable}}
   <table>
     <tr>
       <th>Terms and Conditions</th>
@@ -390,6 +393,7 @@
 
   <!-- Section 6: Deviation -->
   <p class="section-title">6. Deviation</p>
+  {{isDeviationThere}}
   <!-- <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
     <colgroup>
       <col style="width: 7%">
@@ -438,7 +442,7 @@
     {{otherDeviation}}</br></br>
     {{interestRateDeviationTable}}</br></br>
     {{ccdDeviation}}</br></br>
-    {{isDeviationThere}}
+    
 
   <!-- Decision History -->
   <!-- <p class="section-title">8. Decision History</p> -->

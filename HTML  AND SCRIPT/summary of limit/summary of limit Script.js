@@ -548,14 +548,14 @@ for (var n = 0; n < collateralDetailsList.length; n++) {
 
 addPair("collateralDetails_count", collateralDetailsCount);
 
-if(collateralDetailsCount > 0){
-setVisible("colSection", true);
-}else{
-setVisible("colSection", false);
-addPair("isCollateralAvailable", "Unsecured");
+if (collateralDetailsCount > 0) {
+    setVisible("collateralSection", true);
+    addPair("isCollateralAvailable", "");
+} else {
+    setVisible("collateralSection", false);
+    addPair("isCollateralAvailable", "Unsecured");
 }
 
-   
 
 
 //---------------------------------------------------------------------------------------------
@@ -580,6 +580,11 @@ for (var p = 0; p < specialConditionsList.length; p++) {
 }
 
 addPair("specialConditions_count", specialConditionsCount);
+if(specialConditionsCount > 0) {
+    addPair("isSpecialConditionsAvailable", "");
+}else {
+   //  addPair("isSpecialConditionsAvailable", "Special Conditions Not Available");
+}
 
 
 // -- CRIB Deviations --
@@ -640,10 +645,7 @@ addPair("referenceNumber", tw.local.referenceNo);
 
 var approvalDecisions = [
     "Approve",
-    "CRIB & Other Deviation Approved",
-    "CRIB Deviations Approved",
-    "Other Deviation Approved",
-    "Interest Rate Deviation Approved"
+   "Facility Approved"
 ];
 
 var stepNames = [
